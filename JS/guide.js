@@ -122,7 +122,7 @@ if (document.readyState === "loading") {
       { icon: "💬", label: "واتساپ",     value: "09921967218", href: "https://wa.me/989921967218" },
       { icon: "✈️", label: "تلگرام",     value: "@javadm72",      href: "https://t.me/javadm72" },
       { icon: "📷", label: "اینستاگرام", value: "@javadm72",      href: "https://instagram.com/javadm72" },
-      { icon: "✉️", label: "ایمیل",      value: "apadana.group.com@gemail.com",  href: "mailto:apadana.group.com@gemail.com" },
+      { icon: "✉️", label: "ایمیل",      value: "apadana.group.com@gmail.com",  href: "mailto:apadana.group.com@gmail.com" },
     ],
   };
 
