@@ -1,0 +1,474 @@
+
+/* =========================================
+   SAAYAN - MOBILE MENU
+   ========================================= */
+
+:root {
+  --mobile-accent: var(--accent, #5689e8);
+  --mobile-bg: var(--cardBack, #ffffff);
+  --mobile-text: var(--text, #263244);
+  --mobile-muted: #8994a5;
+  --mobile-border: rgba(130, 145, 165, .17);
+  --mobile-surface: rgba(130, 145, 165, .075);
+}
+
+/* فقط موبایل */
+
+@media (max-width: 768px) {
+
+  /* مخفی کردن ابزارهای نسخه دسکتاپ */
+
+  .topbar,
+  .tree-tools,
+  .settings-panel,
+  .theme-bar {
+    display: none !important;
+  }
+
+  /* دکمه باز کردن منو */
+
+  #mobileMenuToggle {
+    position: fixed;
+    bottom: max(52px, env(safe-area-inset-top));
+
+    z-index: 99990;
+
+
+    width: 50px;
+    height:80px;
+    left: 5px;
+
+    display:flexbox;
+    align-items:start;
+    justify-content: center;
+    justify-items: center;
+
+    border: 1px solid var(--mobile-border);
+    border-radius: 30px;
+
+    background: var(--mobile-bg);
+    color: var(--mobile-text);
+
+    font-size: 23px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 22px rgba(0,0,0,.12);
+    transition: .25s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #mobileMenuToggle:active {
+    transform: scale(.81);
+    background: var(--buttonColor);
+    color: var(--text);
+  }
+
+  /* لایه پشت منو */
+
+  #mobileMenuOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 402;
+
+    background: rgba(12, 19, 32, .48);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity .3s, visibility .3s;
+  }
+
+  #mobileMenuOverlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* پنل اصلی */
+
+  #mobileMenuPanel {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: min(350px, 88vw);
+    height: 100%;
+    height: 95dvh;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: max(20px, env(safe-area-inset-top))
+             17px
+             max(25px, env(safe-area-inset-bottom));
+
+    background: var(--mobile-bg);
+    color: var(--mobile-text);
+
+    border-radius: 0 0 0 25px;
+
+    box-shadow: -15px 0 45px rgba(0,0,0,.17);
+
+    transform: translateX(105%);
+    transition: transform .36s cubic-bezier(.2,.8,.2,1);
+  }
+
+  #mobileMenuOverlay.open #mobileMenuPanel {
+    transform: translateX(0);
+  }
+
+  /* سربرگ */
+
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 22px;
+  }
+
+  .mobile-menu-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .mobile-menu-logo {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--mobile-accent) 13%, transparent);
+
+    color: var(--mobile-accent);
+    font-size: 22px;
+  }
+  .menu-title{
+    font-size: 15px;
+
+  }
+  .mobile-menu-title {
+    font-size: 17px;
+    font-weight: 850;
+  }
+
+  .mobile-menu-subtitle {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--mobile-muted);
+  }
+
+  #mobileMenuClose {
+    width: 36px;
+    height: 36px;
+
+    border: 0;
+    border-radius: 12px;
+
+    background: var(--mobile-surface);
+    color: var(--mobile-text);
+
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.5s all;
+  }
+
+
+  #mobileMenuClose:hover , #mobileMenuClose:active{
+    background: var(--buttonColor);
+  }
+
+
+
+
+
+  /* بخش های منو */
+
+  .mobile-menu-section {
+    margin-bottom: 13px;
+    padding: 15px;
+
+    border: 1px solid var(--mobile-border);
+    border-radius: 17px;
+
+    background: var(--mobile-surface);
+  }
+
+  .mobile-menu-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 14px;
+
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .mobile-menu-section-title .menu-symbol {
+    color: var(--mobile-accent);
+    font-size: 17px;
+  }
+
+  /* کنترل زوم */
+
+  .mobile-zoom-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mobile-zoom-btn {
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid var(--buttonColor);
+    border-radius: 11px;
+
+    background: var(--mobile-bg);
+    color: var(--mobile-accent);
+
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .mobile-zoom-btn:focus{
+    background: var(--buttonColor);
+  }
+  .mobile-zoom-btn:default{
+    background: var(--mobile-bg);
+  }
+
+
+
+
+
+  #mobileZoomSlider {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--buttonColor);
+    cursor: pointer;
+  }
+
+  #mobileZoomValue {
+    min-width: 42px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .mobile-zoom-reset {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+
+    border: 1px solid var(--mobile-border);
+    border-radius: 10px;
+
+    background: var(--mobile-bg);
+    color: var(--mobile-text);
+
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* سوئیچ همسران */
+
+  .mobile-setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 13px;
+    font-weight: 750;
+  }
+
+  .mobile-switch {
+    position: relative;
+    width: 45px;
+    height: 25px;
+  }
+
+  .mobile-switch input {
+    display: none;
+  }
+
+  .mobile-switch span {
+    position: absolute;
+    inset: 0;
+
+    border-radius: 30px;
+    background: #c4cbd5;
+
+    cursor: pointer;
+    transition: .25s;
+  }
+
+  .mobile-switch span::before {
+    content: "";
+    position: absolute;
+
+    width: 19px;
+    height: 19px;
+
+    top: 3px;
+    right: 3px;
+
+    border-radius: 50%;
+    background: white;
+
+    transition: .25s;
+  }
+
+  .mobile-switch input:checked + span {
+    background: var(--buttonColor);
+  }
+
+  .mobile-switch input:checked + span::before {
+    transform: translateX(-20px);
+  }
+
+  /* تم ها */
+
+  #mobileThemeSwatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    align-items: center;
+  }
+
+  .mobile-theme-color {
+    width: 32px;
+    height: 32px;
+
+    border: 3px solid var(--mobile-bg);
+    outline: 1px solid var(--mobile-border);
+    border-radius: 50%;
+
+    cursor: pointer;
+    transition: .2s;
+  }
+
+  .mobile-theme-color.active {
+    outline: 2px solid var(--mobile-accent);
+    transform: scale(1.13);
+  }
+
+  .mobile-theme-custom {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px;
+
+    border: 1px solid var(--mobile-border);
+    border-radius: 11px;
+
+    background: var(--mobile-bg);
+    color: var(--mobile-text);
+
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* چهار دکمه امکانات */
+
+  .mobile-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .mobile-action-btn {
+    min-height: 77px;
+    padding: 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 9px;
+
+    border: 1px solid var(--mobile-border);
+    border-radius: 14px;
+
+    background: var(--mobile-bg);
+    color: var(--mobile-text);
+
+    font-size: 13px;
+    font-weight: 750;
+
+    cursor: pointer;
+    transition: .2s;
+  }
+
+  .mobile-action-btn:active {
+    transform: scale(.95);
+    background: var(--mobile-surface);
+  }
+
+  .mobile-action-icon {
+    font-size: 22px;
+    color: var(--mobile-accent);
+  }
+
+  /* راهنما و بستن شاخه ها */
+
+  .mobile-menu-footer {
+    display: grid;
+    gap: 10px;
+    margin-top: 5px;
+  }
+
+  .mobile-footer-btn {
+    width: 100%;
+    padding: 14px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid var(--mobile-border);
+    border-radius: 13px;
+
+    background: var(--mobile-surface);
+    color: var(--mobile-text);
+
+    font-size: 13px;
+    font-weight: 750;
+    text-align: right;
+
+    cursor: pointer;
+  }
+
+  .mobile-footer-btn .footer-arrow {
+    margin-right: auto;
+    color: var(--mobile-muted);
+  }
+
+  .mobile-footer-btn.collapse {
+    background: rgba(220, 90, 90, .08);
+    color: #d65e5e;
+    border-color: rgba(220, 90, 90, .15);
+  }
+
+  /* جلوگیری از انتخاب متن */
+
+  #mobileMenuOverlay button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+}
+
+/* دسکتاپ: عدم نمایش کامل منوی موبایل */
+
+@media (min-width: 769px) {
+  #mobileMenuToggle,
+  #mobileMenuOverlay {
+    display: none !important;
+  }
+}

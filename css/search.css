@@ -1,0 +1,476 @@
+/* ============================================================================
+   جستجوی مدرن و پیشرفته — search.css
+   ============================================================================ */
+
+/* ---------- جعبه جستجو ---------- */
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--searchBack, #b8912f);
+  border-radius: 30px;
+  padding: 4px;
+  transition: box-shadow .25s, transform .25s;
+  box-shadow: 0 4px 14px rgba(0,0,0,.10);
+  overflow: visible;
+}
+.search-box:focus-within {
+  box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 0 0 3px var(--buttonColor, #f88d00);
+  transform: translateY(-1px);
+}
+.search-box .search-symbol {
+  padding: 0 14px;
+  font-size: 20px;
+  color: #fff;
+  opacity: .8;
+  user-select: none;
+}
+.search-box input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  padding: 13px 6px;
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+}
+.search-box input::placeholder { color: rgba(255,255,255,.78); }
+.search-box input::-webkit-search-cancel-button { filter: invert(1); cursor: pointer; }
+
+#advSearchBtn.small-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 42px;
+  font-size: 18px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--buttonColor, #f88d00);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  transition: transform .18s, box-shadow .18s, background .18s;
+}
+#advSearchBtn.small-control:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: var(--buttonHoverColor, #d97000);
+  box-shadow: 0 8px 20px rgba(0,0,0,.22);
+}
+#advSearchBtn.small-control:active { transform: scale(.95); }
+
+/* ---------- لیست نتایج ---------- */
+.search-results {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  background: var(--cardBack, #fff);
+  color: var(--text, #333);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.22), 0 8px 20px rgba(0,0,0,.12);
+  max-height: min(70vh, 580px);
+  overflow-y: auto;
+  padding: 8px;
+  z-index: 1001;
+  border: 1px solid rgba(0,0,0,.06);
+  animation: searchFadeDown .22s cubic-bezier(.2,.8,.2,1);
+  overscroll-behavior: contain;
+}
+.search-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 10px;
+  font-size: 12px;
+  opacity: .65;
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.search-results-list { display: flex; flex-direction: column; gap: 2px; }
+
+/* ---------- آیتم نتیجه ---------- */
+.search-result-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background .16s, transform .16s, box-shadow .16s;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: right;
+  font-family: inherit;
+  color: inherit;
+  direction: rtl;
+}
+.search-result-item:hover,
+.search-result-item.is-active {
+  background: var(--selectBack, #ffe0a3);
+  transform: translateX(-3px);
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+}
+.search-result-item:active { transform: scale(.995); }
+
+.result-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--male, #39a9bd), var(--female, #e4939a));
+  box-shadow: 0 3px 10px rgba(0,0,0,.15);
+  letter-spacing: 0;
+}
+.result-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.result-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+
+.result-name {
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  line-height: 1.35;
+}
+.result-name mark {
+  background: var(--selectBorder, #ffd000);
+  color: #000;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-weight: 800;
+}
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11.5px;
+  opacity: .78;
+}
+.result-meta span { display: inline-flex; align-items: center; gap: 3px; }
+.result-meta .meta-alive { color: #1f9d55; font-weight: 600; opacity: 1; }
+.result-meta .meta-deceased { color: #c0392b; font-weight: 600; opacity: 1; }
+
+.result-parents {
+  font-size: 11.5px;
+  opacity: .6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.result-badges {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.result-badge {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: rgba(0,0,0,.06);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.result-badge.branch { background: var(--buttonColor, #f88d00); color: #fff; }
+.result-badge.role   { background: var(--selectBorder, #ffd000); color: #000; }
+
+/* ---------- Empty state ---------- */
+.search-empty {
+  padding: 40px 20px;
+  text-align: center;
+  font-size: 13.5px;
+  opacity: .7;
+}
+.search-empty-icon { font-size: 38px; opacity: .4; margin-bottom: 8px; }
+
+/* ---------- مودال جستجوی پیشرفته ---------- */
+.adv-search-modal {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: searchFadeIn .22s;
+}
+.adv-search-panel {
+  background: var(--cardBack, #fff);
+  color: var(--text, #333);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 40px 100px rgba(0,0,0,.5);
+  overflow: hidden;
+  animation: searchSlideUp .3s cubic-bezier(.2,.8,.2,1);
+}
+.adv-search-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  background: linear-gradient(135deg, rgba(0,0,0,.02), transparent);
+}
+.adv-search-head h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.adv-search-close {
+  background: rgba(0,0,0,.06);
+  border: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  color: inherit;
+  transition: background .2s, transform .2s;
+}
+.adv-search-close:hover { background: rgba(0,0,0,.12); transform: rotate(90deg); }
+.adv-search-body { padding: 20px 22px; overflow-y: auto; flex: 1; }
+.adv-search-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.adv-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.adv-field.full { grid-column: 1 / -1; }
+.adv-field > label {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: .7;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.adv-field input[type="text"],
+.adv-field input[type="number"],
+.adv-field select {
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(0,0,0,.1);
+  background: rgba(0,0,0,.02);
+  color: inherit;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  width: 100%;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.adv-field input:focus,
+.adv-field select:focus {
+  border-color: var(--buttonColor, #f88d00);
+  background: var(--cardBack, #fff);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--buttonColor, #f88d00) 18%, transparent);
+}
+.adv-range { display: flex; gap: 6px; align-items: center; }
+.adv-range span { opacity: .5; }
+.adv-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgba(0,0,0,.02);
+  border: 1.5px solid rgba(0,0,0,.1);
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color .2s, background .2s;
+}
+.adv-checkbox:hover { border-color: rgba(0,0,0,.2); }
+.adv-checkbox:has(input:checked) {
+  border-color: var(--buttonColor, #f88d00);
+  background: color-mix(in srgb, var(--buttonColor, #f88d00) 10%, transparent);
+}
+.adv-checkbox input {
+  width: 18px; height: 18px; cursor: pointer;
+  accent-color: var(--buttonColor, #f88d00);
+}
+.adv-search-foot {
+  padding: 14px 22px;
+  border-top: 1px solid rgba(0,0,0,.08);
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  background: rgba(0,0,0,.015);
+}
+.adv-search-foot button {
+  padding: 11px 22px;
+  border-radius: 12px;
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .18s;
+}
+.adv-search-foot .btn-primary {
+  background: var(--buttonColor, #f88d00);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.adv-search-foot .btn-primary:hover {
+  background: var(--buttonHoverColor, #d97000);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0,0,0,.22);
+}
+.adv-search-foot .btn-secondary {
+  background: rgba(0,0,0,.06);
+  color: inherit;
+}
+.adv-search-foot .btn-secondary:hover { background: rgba(0,0,0,.12); }
+
+/* آیتم منو در تنظیمات */
+.adv-search-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  margin-top: 6px;
+  border: 1.5px solid rgba(0,0,0,.1);
+  border-radius: 12px;
+  background: rgba(0,0,0,.02);
+  color: inherit;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+  text-align: right;
+}
+.adv-search-menu-item:hover {
+  background: var(--selectBack, #ffe0a3);
+  border-color: var(--buttonColor, #f88d00);
+  transform: translateX(-2px);
+}
+
+/* ---------- انیمیشن‌ها ---------- */
+@keyframes searchFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes searchFadeDown {
+  from { opacity: 0; transform: translateY(-10px) scale(.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes searchSlideUp {
+  from { opacity: 0; transform: translateY(24px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes searchSheetUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ---------- موبایل ---------- */
+@media (max-width: 640px) {
+  .search-box { border-radius: 24px; }
+  .search-box input { padding: 12px 4px; font-size: 14px; }
+  #advSearchBtn.small-control { min-width: 40px; height: 40px; font-size: 17px; }
+
+  /* Bottom-sheet برای لیست نتایج */
+  .search-results {
+    position: absolute;
+    top: calc(100%+10px);
+    bottom: auto;
+    width: 98%;
+    left: 0;
+    right: 0;
+    max-height: 60vh;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    animation: searchSheetUp .3s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 -20px 60px rgba(0,0,0,.3);
+  }
+
+  /* مودال پیشرفته = Bottom-sheet */
+  .adv-search-modal { padding: 0; align-items: flex-end; }
+  .adv-search-panel {
+    border-radius: 24px 24px 0 0;
+    max-height: 94vh;
+    animation: searchSheetUp .32s cubic-bezier(.2,.8,.2,1);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .adv-search-grid { grid-template-columns: 1fr; gap: 12px; }
+  .adv-search-head { padding: 16px 18px; }
+  .adv-search-body { padding: 16px 18px; }
+  .adv-search-foot { padding: 12px 18px; }
+  .adv-search-foot button { padding: 12px 18px; flex: 1; }
+
+  /* نتایج جمع‌وجورتر */
+  .search-result-item { padding: 9px 10px; gap: 10px; }
+  .result-avatar { width: 44px; height: 44px; border-radius: 12px; font-size: 18px; }
+  .result-name { font-size: 14px; }
+  .result-parents { font-size: 11px; }
+  .result-badges { flex-direction: row; gap: 4px; }
+}
+
+/* ---------- اسکرول‌بار نازک ---------- */
+.search-results::-webkit-scrollbar,
+.adv-search-body::-webkit-scrollbar { width: 8px; }
+.search-results::-webkit-scrollbar-thumb,
+.adv-search-body::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,.15);
+  border-radius: 8px;
+}
+.search-results::-webkit-scrollbar-thumb:hover,
+.adv-search-body::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,.25); }
+
+/* دکمه جستجوی پیشرفته داخل منوی موبایل */
+.mobile-adv-search-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 18%, transparent),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 8%, transparent)
+  ) !important;
+  border: 1.5px solid var(--buttonColor, #f88d00) !important;
+  color: var(--text, #333) !important;
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s, background .18s;
+  text-align: right;
+}
+
+.mobile-adv-search-btn:hover,
+.mobile-adv-search-btn:active {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 28%, transparent),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 14%, transparent)
+  ) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+}
+
+.mobile-adv-search-btn .mobile-action-icon {
+  font-size: 18px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .15));
+}
