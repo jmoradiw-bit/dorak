@@ -1,0 +1,4278 @@
+:root{
+  --topTabBorderS:1px;
+  --back:linear-gradient(180deg,#5c3d17,#4a3010);
+  --text:#333;
+  --text2:#e0e0e0;
+  --backpeople:radial-gradient(circle at 20% 20%, #f6ecd2 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, #fddd8a 0%, transparent 45%),
+    repeating-linear-gradient(45deg, #ecdcb0 0 2px, #e9d7a9 2px 4px),
+    #e9d7a9;
+  --black_back:#3f3f3f;
+  --ink:#3c2a14;
+
+  --animSelectCard:0.4s ease-out;
+  --card-w:108px;
+  --card-h:137px;
+  --liveBorderS:3px;
+  --familyHoleHeight:20px;
+  --selectShadowSize:0 10px 12px;
+  --borderCard:5px;
+
+  --female:#e4939a;
+  --male:#39a9bd;
+  --cardBack:#fff;
+  --navar:#000;
+  --dateColor:#ff0000;
+  --familyHole:#f0d98e;
+  --familyHoleColor:#5a3a13;
+  --hiatSize:65px;
+  --hiatColor:#050505;
+  --selectBack:#ffd699;
+  --selectBorder:#ffd000;
+  --selectShadow:rgba(184, 145, 47, 0.4);
+  --dateSelectColor:#705c00;
+  --live:#05fd1a;
+  --liveBorderC:#1d1d1d;
+
+  --gap-x:22px;
+  --gap-y:50px;
+  --lineSize:4px;
+  --tree-line:#030303;
+  --line:#c9cccf;
+
+  --topHeight:88px;
+  --topTab:#fff;
+  --topTabBorderC:#5a4510;
+  --topButton:#000;
+
+  --searchHeight:74px;
+  --searchBorderS:1px;
+  --searchBorderC:#d2d3d4;
+  --searchBack:#b8912f;
+  --searchResBack:#ffe699;
+  --searchSelect:#27292b;
+  --searchSpace:#a79549;
+
+  --nameFontSize:25px;
+  --fontSize:14px;
+  --widthDW:430px;
+  --drawer-w:430px;
+  --sizePic:90px;
+  --sizePicFamily:60px;
+  --animCloseTime:all 0.4s ease-in;
+
+  --backDW:#fff;
+  --backAllDW:rgba(0,0,0,0.295);
+  --titleBackDW:#a7a7a7;
+  --buttomBackDW:#f3f4f5;
+  --textDW:#000;
+  --textColorDW:#7a5000;
+  --nameColorDW:#1d1d1d;
+  --hiatColorDW:#ff0000;
+  --detailColorDW:#533d00;
+  --lineDW:#e48a03;
+  --closeColor:transparent;
+  --closeColorHover:#d41212;
+  --picColor:#7c4949;
+  --realColorDW:#c45800;
+
+  --jadHight:80px;
+  --buttonColor:#f88d00;
+  --buttonHoverColor:#686386;
+
+  --buttonBlackBack:#000;
+  --buttonBlack:#dadada;
+  --buttonWhiteBack:#d4dae4;
+  --buttonWhite:#2c2c2c;
+  --childButtonBack:#fff;
+  --childButtonColor:#000000;
+  --childButtonSize:34px;
+  --childButtonBorderSize:3px;
+  --childButtonBorderColor:#c9cdd2;
+  --jadSpace:#f88d00;
+  --jadAvad:#ff3300;
+}
+*{
+  box-sizing:border-box;
+}
+html,body{
+  margin:5px;
+  height:120%;
+  font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+  padding:0;
+  background:var(--back);
+  color:var(--ink);
+  overflow: hidden;
+}
+html{
+  padding-top:70px;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+
+/* ===== Top bar ===== */
+.topbar{
+  height:var(--topHeight);
+  background:var(--topTab);
+  border-bottom:var(--topTabBorderS) solid var(--topTabBorderC);
+  display:flex;
+  align-items:center;
+  padding:0 22px;
+  gap:18px;
+  position:relative;
+  z-index:20;
+}
+.menu-btn{
+  border:0;
+  background:transparent;
+  font-size:34px;
+  color:var(--buttonBlackBack);
+  line-height:1;width:48px;
+}
+.tree-title{
+  font-size:27px;
+  font-weight:500;
+  flex:1;
+  display: block;
+}
+.tree-menu-btn{
+  border:0;
+  background:transparent;
+  font-size:29px;
+  color:var(--topButton)
+}
+
+/* ===== Search ===== */
+.searchbar{
+  height:var(--searchHeight);
+  background:var(--searchBack);
+  border-bottom:var(--searchBorderS) solid var(--searchBorderC);
+  display:flex;
+  align-items:center;gap:12px;
+  padding:0 18px;
+  position:relative;z-index:19;
+}
+.search-box{
+  position:relative;
+  flex:1;
+}
+.search-symbol{
+  position:absolute;right:10px;top:50%;transform:translateY(-60%);
+  font-size:34px;
+  color:var(--buttonBlackBack);line-height:1;pointer-events:none;
+}
+#searchInput{
+  width:10%;
+  height:50px;
+  border:0;padding:0 48px 0 12px;
+  outline:none;font-size:18px;
+  color:var(--text);
+}
+/* ===== نتایج جستجو — وابسته به تم ===== */
+.search-results{
+  position:absolute;
+  top:56px;
+  right:0;
+  width:min(540px, 100vw - 32px);
+  max-height:65vh;
+  overflow-y:auto;
+  overflow-x:hidden;
+  border:1px solid color-mix(in srgb, var(--buttonColor, #f88d00) 25%, transparent);
+  border-radius:18px;
+  box-shadow:
+    0 24px 60px -12px rgba(0,0,0,0.4),
+    0 8px 20px -8px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--cardBack, #fff) 98%, var(--buttonColor, #f88d00) 2%),
+      var(--cardBack, #fff));
+  padding:8px;
+  scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb, var(--buttonColor, #f88d00) 50%, transparent) transparent;
+  animation:searchResultsIn .25s cubic-bezier(.2,.9,.3,1.3);
+}
+@keyframes searchResultsIn{
+  from{opacity:0; transform:translateY(-6px) scale(.97)}
+  to  {opacity:1; transform:translateY(0) scale(1)}
+}
+.search-results::-webkit-scrollbar{width:6px}
+.search-results::-webkit-scrollbar-track{background:transparent}
+.search-results::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 50%, transparent);
+  border-radius:3px;
+}
+
+
+/* ⭐ حالت چندشاخه‌ای (multi-branch) */
+.search-results button.multi-branch{
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  padding:13px 16px 13px 18px;
+  border:1.5px solid color-mix(in srgb, var(--buttonColor, #f88d00) 12%, transparent);
+  border-radius:14px;
+  margin-bottom:6px;
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--buttonColor, #f88d00) 3%, var(--cardBack, #fff)),
+      var(--cardBack, #fff));
+}
+
+.search-results button.multi-branch:last-child{
+  margin-bottom:0;
+}
+
+.search-results button.multi-branch::before{
+  width:4px;
+  height:60%;
+  transform:translateY(-50%) scaleY(1);
+  background:linear-gradient(180deg,
+              var(--buttonColor, #f88d00),
+              color-mix(in srgb, var(--buttonColor, #f88d00) 40%, transparent));
+  opacity:.7;
+}
+
+.search-results button.multi-branch:hover{
+  background:
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--buttonColor, #f88d00) 14%, var(--cardBack, #fff)),
+      color-mix(in srgb, var(--buttonColor, #f88d00) 5%, var(--cardBack, #fff)));
+  border-color:color-mix(in srgb, var(--buttonColor, #f88d00) 45%, transparent);
+  box-shadow:
+    0 6px 18px -8px color-mix(in srgb, var(--buttonColor, #f88d00) 50%, transparent);
+}
+
+.search-results button.multi-branch:hover::before{
+  transform:translateY(-50%) scaleY(1.2);
+  opacity:1;
+}
+.search-box{
+  position: absolute;
+  width:30%;
+ 
+}
+  #searchInput{
+    width: 100%;
+
+  }
+@media (max-width: 700px) {
+  .search-box{
+    width: 90%;
+
+  }
+
+}
+
+
+
+
+
+
+
+/* ⭐ نام شخص + بَج شاخه */
+.result-name{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:14.5px;
+  color:var(--nameColorDW, #1d1d1d);
+  letter-spacing:-.2px;
+  flex-wrap:wrap;
+}
+
+/* بَج شماره‌ی شاخه */
+.branch-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 10px;
+  border-radius:999px;
+  background:linear-gradient(135deg,
+              var(--buttonColor, #f88d00),
+              color-mix(in srgb, var(--buttonColor, #f88d00) 65%, #000));
+  color:#fff;
+  font-size:10.5px;
+  font-weight:900;
+  letter-spacing:.4px;
+  box-shadow:
+    0 3px 10px -3px color-mix(in srgb, var(--buttonColor, #f88d00) 60%, transparent),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+  white-space:nowrap;
+}
+
+.branch-badge::before{
+  content:"◆";
+  font-size:8px;
+  opacity:.85;
+}
+
+
+/* ردیف نتایج عادی */
+.search-results button{
+  position:relative;
+  width:100%;
+  border:0;
+  border-bottom:0;
+  background:transparent;
+  padding:11px 14px 11px 16px;
+  text-align:right;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  color:var(--textDW, #333);
+  font-family:inherit;
+  border-radius:12px;
+  cursor:pointer;
+  transition:all .18s ease;
+  overflow:hidden;
+}
+
+.search-results button::before{
+  content:"";
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%) scaleY(0);
+  width:3.5px;
+  height:70%;
+  background:linear-gradient(180deg,
+              var(--buttonColor, #f88d00),
+              color-mix(in srgb, var(--buttonColor, #f88d00) 60%, transparent));
+  border-radius:3px;
+  transition:transform .22s cubic-bezier(.2,.9,.3,1.5);
+}
+
+
+
+.search-results button:hover{
+  background:linear-gradient(90deg,
+              color-mix(in srgb, var(--buttonColor, #f88d00) 12%, transparent),
+              color-mix(in srgb, var(--buttonColor, #f88d00) 3%, transparent));
+  transform:translateX(-3px);
+}
+
+.search-results button:hover::before{
+  transform:translateY(-50%) scaleY(1);
+}
+
+.search-results button:active{
+  transform:translateX(-3px) scale(.98);
+}
+
+
+
+
+.search-results .relation{
+  font-size:12px;
+  font-weight:600;
+  color:color-mix(in srgb, var(--textDW, #333) 70%, transparent);
+}
+
+.search-results .empty{
+  padding:24px 16px;
+  color:color-mix(in srgb, var(--textDW, #333) 65%, transparent);
+  font-size:13.5px;
+  text-align:center;
+  font-weight:600;
+}
+
+.small-control{
+  height:42px;border:0;background:var(--buttonWhiteBack);
+  color:var(--buttonBlackBack);font-size:18px;padding:0 8px;
+}
+.gear{
+  font-size:27px;border:1px solid var(--buttonWhite);
+  border-right:4px solid var(--topButton);
+  background:var(--buttonWhiteBack);padding-right:18px;
+  color:var(--buttonWhite);transition:0.4s ease-in-out;
+}
+.gear:hover{
+  border:2px solid var(--buttonBlack);border-right:4px solid var(--buttonColor);
+  background:var(--buttonBlackBack);color:var(--buttonBlack);
+}
+.round-add{
+  width:48px;height:48px;border:2px dotted #777;border-radius:50%;
+  background:#d41212;font-size:31px;color:#00ff95;
+}
+.research{color:#b45b25;font-size:14px;margin-top:13px}
+
+/* ---------- عنوان بخش ---------- */
+.section-title{
+  font-size:13.5px;
+  font-weight:800;
+  color:var(--text, #1d1d1d);
+  margin-bottom:14px;
+  padding:0;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  letter-spacing:-.2px;
+  border:0;
+  position:relative;
+  padding-bottom:10px;
+  border-bottom:1px dashed color-mix(in srgb, var(--buttonColor, #f88d00) 20%, transparent);
+}
+
+.section-title::before{
+  content:"";
+  width:4px;
+  height:16px;
+  border-radius:2px;
+  background:linear-gradient(180deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 40%, transparent));
+  flex-shrink:0;
+}
+
+.add-media{
+  color:#c76528;
+  font-size:15px;
+}
+/* ---------- یادداشت ---------- */
+.note{
+  font-size:13px;
+  line-height:1.9;
+   color:color-mix(in srgb, var(--text, #333) 55%, transparent);
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 8%, transparent),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 3%, transparent));
+  padding:14px 16px;
+  border-radius:12px;
+  margin-top:14px;
+  border-right:3px solid var(--buttonColor, #f88d00);
+  position:relative;
+  font-weight:500;
+}
+.note::before{
+  content:"📝";
+  position:absolute;
+  top:-8px;
+  right:14px;
+  background:var(--cardBack, #fff);
+  padding:0 6px;
+  font-size:14px;
+}
+.title{
+    font-size:0px;
+    color:transparent;
+    display: none;
+
+
+}
+
+
+
+.children-panel[hidden]{display:none !important}
+.active{background:#047dee;color:#00ff95;fill:#4a3010}
+
+/* ===== Tree viewport ===== */
+.tree-viewport{
+  height:calc(90dvh - 162px);
+  overflow:auto;
+  position:relative;
+  cursor:grab;
+  background:var(--backpeople);
+  touch-action:none;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.tree-viewport.grabbing{cursor:grabbing}
+.tree-canvas{
+  display:inline-block;min-width:100%;
+  padding:54px 100px 140px;
+  transform-origin:top center;
+  position:relative;
+}
+.tree-root{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:54px;
+  width:max-content;
+  min-width:100%;
+  margin:auto;
+  position:relative;
+  z-index:1;
+}
+.subtree{
+  display:flex;
+  flex-direction:column;
+  align-items:center
+}
+
+
+/* ===== Person card ===== */
+.person-card{
+  width:var(--card-w);
+  min-height:var(--card-h);
+  background:var(--cardBack);
+  border:var(--borderCard) solid var(--male);
+  border-radius:6px;
+  padding:9px 6px 7px;position:relative;
+  text-align:center;
+  box-shadow:0 2px 7px #00000012;
+  cursor:pointer;
+  transition:.15s;
+  z-index:10;
+  opacity: 1;
+  stroke: var(--buttonColor);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  animation: anim1 .5s linear;
+
+
+
+}
+.person-card.female{border-color:var(--female)}
+.person-card:hover,.person-card.selected{
+  box-shadow:0 5px 16px #0002;
+  transform:translateY(-2px);
+}
+.person-card .alive{
+  position:absolute;top:7px;right:6px;width:13px;height:13px;
+  border-radius:50%;background:var(--live);
+  border:var(--liveBorderS) solid var(--liveBorderC);
+  box-shadow:0 3px 5px #0003;
+}
+.person-card .couple-mark{
+  position:absolute;
+  top:-10px;
+  right:3px;
+  width:20px;
+  height:12px;
+  display:flex;
+  gap:2px;
+}
+.person-card .couple-mark i{
+  width:9px;
+  height:9px;
+  background:#91a0b5;
+  border-radius:2px;
+}
+
+
+/* توضیحات جزئیات در نتایج چندشاخه */
+.search-results button.multi-branch .relation{
+  font-size:11.5px;
+  font-weight:500;
+  color:color-mix(in srgb, var(--text, #333) 72%, transparent);
+  line-height:1.75;
+  text-align:right;
+  white-space:normal;
+  padding-right:2px;
+}
+
+
+
+.family-role-label{
+  position:absolute;
+  top:-12%;
+  right:-20%;
+  padding:2px 7px;
+  border-radius:9px;
+  background:var(--familyHole);
+  border:3px solid var(--familyHoleColor);
+  color:var(--familyHoleColor);
+  font-size:10px;
+  font-weight:1000;
+  transition:0.4s ease-in-out;
+  min-height:var(--familyHoleHeight);
+  z-index:2;
+
+}
+.family-hiat-label{
+  position:absolute;
+  left:0%;
+  top:0%;
+  height:var(--hiatSize);
+  width:var(--hiatSize);
+  margin-bottom:1px;
+  background:transparent;
+  clip-path:polygon(0 0, 100% 0, 0 100%);
+}
+.family-hiat-label::before{
+  content:"";
+  width:15px;
+  height:80px;
+  background:var(--hiatColor);
+  position:absolute;top:-25%;
+  left:19%;
+  z-index:0;
+  rotate:45deg;
+  overflow:hidden;
+  box-shadow:5px -4px 8px 0px #000000b3;
+}
+
+/* ===== Union / couple ===== */
+.unions-container{
+  display:flex;align-items:flex-start;justify-content:center;
+  gap:55px;padding-top:var(--gap-y);top:-28px;position:relative;
+}
+.union-block{
+  position:relative;min-width:calc(var(--card-w) * 2 + 25px);
+  display:flex;flex-direction:column;align-items:center;
+}
+.union-block-inner{display:flex;flex-direction:column;align-items:center}
+.couple{display:flex;align-items:center;direction:ltr}
+
+.marriage-link{
+  width:var(--childButtonSize);height:var(--childButtonSize);
+  border:var(--childButtonBorderSize) solid var(--childButtonBorderColor);
+  border-radius:50%;background:var(--childButtonBack);
+  color:var(--childButtonColor);top:-9px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:0;cursor:pointer;flex:0 0 34px;
+  box-shadow:0 1px 4px #0001;z-index:1;transition:1s;
+}
+.marriage-link:before{
+  content:"";position:absolute;left:-5px;right:-5px;top:-30%;
+  height:var(--lineSize);background:var(--tree-line);z-index:-10;
+}
+.marriage-link .has-children{color:#047dee}
+.marriage-link:not(.has-children){cursor:hand}
+.marriage-link:not(.has-children) span{font-size:12px;color:#999}
+.marriage-link span{
+  font-size:22px;line-height:1;font-weight:400;color:var(--dateColor);
+}
+
+.spouse-slot{display:flex;align-items:center;position:relative}
+.children-panel{display:none;margin-top:7px}
+.union-block.children-open .children-panel{display:block;transition:all 1s ease-in-out}
+
+.children-row{
+  display:flex;justify-content:center;gap:var(--gap-x);
+  padding-top:var(--gap-y);position:relative;margin-top:5px;
+}
+.child-stub{
+  position:relative;display:flex;flex-direction:column;align-items:center;
+}
+
+.person-card.highlight{
+  background:var(--selectBack) !important;
+  border-color:var(--selectBorder) !important;
+  box-shadow:0 0 0 2px var(--selectBorder),
+    var(--selectShadowSize) var(--selectShadow) !important;
+  transform:scale(1.03);transition:all 0.4s ease;
+
+}
+
+/* ===== SVG connector layer ===== */
+.connector-layer{
+  position:absolute;top:0;left:0;
+  pointer-events:none;z-index:0;overflow:visible;
+}
+.connector-layer path{
+  fill:none;stroke:var(--tree-line);
+  stroke-width:var(--lineSize);
+  stroke-linecap:round;stroke-linejoin:round;
+}
+
+/* ===== Tree tools ===== */
+.tree-tools{
+  position:fixed;
+  bottom:18px;
+  left:18px;
+  display:flex;
+  align-items:center;
+  background:var(--buttonWhiteBack);
+  border-radius:22px;
+  box-shadow:0 3px 12px #0002;
+  overflow:hidden;
+  z-index:15;
+}
+.tree-tools button{
+  border:0;background:var(--buttonWhiteBack);width:40px;height:40px;font-size:22px;
+}
+.tree-tools button[hidden]{display:none}
+.tree-tools span{
+  font-size:11px;color:var(--textColorDW);min-width:45px;text-align:center;
+}
+
+/* =========================================================
+   PERSON DRAWER — طراحی مدرن پنجره‌ای
+   ========================================================= */
+
+/* ---------- Drawer اصلی (شناور) ---------- */
+.person-drawer{
+  position:fixed;
+  top:14px;
+  right:14px;
+  bottom:14px;
+  width:min(var(--widthDW), calc(100vw - 28px));
+  height:auto;
+  border-radius:22px;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--buttonColor, #f88d00) 4%, var(--backDW)),
+      var(--backDW));
+  z-index:401;
+  box-shadow:
+    -12px 0 60px -10px rgba(0,0,0,0.35),
+    -4px 0 20px -8px rgba(0,0,0,0.2),
+    0 0 0 1px color-mix(in srgb, var(--buttonColor, #f88d00) 22%, transparent),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  transform:translateX(calc(100% + 30px)) scale(.98);
+  transition:
+    transform .5s cubic-bezier(.2,.9,.3,1.1),
+    opacity .35s ease;
+  color:var(--textDW);
+  overflow:hidden;
+  opacity:0;
+  display:flex;
+  flex-direction:column;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  
+}
+
+.person-drawer.open{
+  transform:translateX(0) scale(1);
+  opacity:1;
+}
+/* =========================================================
+   Drawer Backdrop
+   ========================================================= */
+.drawer-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+  z-index:40;
+  backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);
+  animation:backdropIn .35s ease;
+}
+.drawer-backdrop[hidden]{ display:none; }
+
+@keyframes backdropIn{
+  from{ opacity:0; backdrop-filter:blur(0) }
+  to  { opacity:1; backdrop-filter:blur(2px) }
+}
+
+
+/* ---------- هدر ---------- */
+.drawer-head{
+  height:auto;
+  padding:14px 18px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid color-mix(in srgb, var(--buttonColor, #f88d00) 15%, transparent);
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 6%, transparent),
+    transparent);
+  position:relative;
+  flex-shrink:0;
+}
+
+.drawer-head::before{
+  content:"پروفایل";
+  font-size:12px;
+  font-weight:800;
+  color:color-mix(in srgb, var(--textDW) 55%, transparent);
+  letter-spacing:.5px;
+  text-transform:uppercase;
+}
+
+
+.drawer-close{
+  width:36px;
+  height:36px;
+  border:0;
+  background:color-mix(in srgb, var(--textDW) 8%, transparent);
+  color:var(--textDW);
+  font-size:22px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  transition:all .25s cubic-bezier(.2,.9,.3,1.5);
+  font-family:inherit;
+  top:0;
+  position:relative;
+}
+.drawer-close:hover{
+  background:#d12b2b;
+  color:#fff;
+  transform:rotate(90deg) scale(1.08);
+}
+.drawer-close:active{
+  transform:rotate(90deg) scale(.92);
+}
+
+
+
+
+
+/* ---------- بدنه ---------- */
+.drawer-body{
+  padding:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  flex:1;
+  scrollbar-width:thin;
+  scrollbar-color:
+    color-mix(in srgb, var(--buttonColor, #f88d00) 45%, transparent)
+    transparent;
+}
+.drawer-body::-webkit-scrollbar{ width:8px; }
+.drawer-body::-webkit-scrollbar-track{ background:transparent; }
+.drawer-body::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 45%, transparent);
+  border-radius:4px;
+  border:2px solid transparent;
+  background-clip:content-box;
+}
+
+
+/* ---------- هدر پروفایل (Hero) ---------- */
+.profile-head{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:18px;
+  align-items:center;
+  padding:22px 22px 26px;
+  background:
+    radial-gradient(circle at 85% 15%,
+      color-mix(in srgb, var(--buttonColor, #f88d00) 22%, transparent) 0%,
+      transparent 45%),
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--buttonColor, #f88d00) 14%, transparent),
+      color-mix(in srgb, var(--buttonColor, #f88d00) 3%, transparent));
+  border-bottom:1px solid color-mix(in srgb, var(--buttonColor, #f88d00) 12%, transparent);
+  position:relative;
+  overflow:hidden;
+}
+
+.profile-head::after{
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg,
+    transparent,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 40%, transparent),
+    transparent);
+}
+
+
+/* ---------- آواتار ---------- */
+.profile-avatar{
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  border:3px solid var(--cardBack, #fff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+  z-index:1;
+  box-shadow:
+    0 10px 28px -8px color-mix(in srgb, var(--buttonColor, #f88d00) 55%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--buttonColor, #f88d00) 25%, transparent),
+    0 0 0 8px color-mix(in srgb, var(--buttonColor, #f88d00) 8%, transparent);
+  background:var(--cardBack, #fff);
+  transition:transform .3s ease, box-shadow .3s ease;
+  cursor:pointer;
+}
+.profile-avatar:hover{
+  transform:scale(1.05);
+  box-shadow:
+    0 14px 32px -8px color-mix(in srgb, var(--buttonColor, #f88d00) 65%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--buttonColor, #f88d00) 40%, transparent),
+    0 0 0 8px color-mix(in srgb, var(--buttonColor, #f88d00) 12%, transparent);
+}
+.profile-avatar img{ width:100%; height:100%; object-fit:cover; }
+.profile-avatar svg{
+  width:60px;
+  height:60px;
+  color:color-mix(in srgb, var(--picColor, #7c4949) 70%, transparent);
+}
+
+/* ---------- اطلاعات نام ---------- */
+.profile-name{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:-.5px;
+  color:var(--nameColorDW, #1d1d1d);
+  margin-bottom:8px;
+  line-height:1.25;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.profile-relation{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 11px;
+  border-radius:999px;
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 13%, transparent);
+  color:var(--buttonColor, #f88d00);
+  font-size:11.5px;
+  font-weight:700;
+  text-decoration:none;
+  margin-bottom:10px;
+  letter-spacing:-.2px;
+}
+.profile-relation::before{
+  content:"🌳";
+  font-size:11px;
+}
+
+.profile-status{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  margin-top:2px;
+  letter-spacing:-.2px;
+  background:color-mix(in srgb, currentColor 12%, transparent);
+  width:fit-content;
+}
+
+.profile-status b{
+  font-size:14px;
+  margin-left:0;
+}
+/* رنگ زنده */
+.profile-status:not(:has(b)){
+  color:#1a8c4a;
+}
+/* متوفی */
+.profile-status{ color:#8c2d2d; }
+.profile-status:contains("زنده"){ color:#1a8c4a; }
+
+/* راه ساده‌تر برای تمایز از طریق JS: .profile-status.alive / .deceased */
+.profile-status.alive{
+  color:#1a8c4a;
+  background:rgba(26,140,74,0.12);
+}
+.profile-status.deceased{
+  color:#8c2d2d;
+  background:rgba(140,45,45,0.12);
+}
+
+
+.profile-actions{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  border-bottom:1px solid var(--lineDW);padding:14px 0 20px;
+}
+.profile-action{
+  border:0;background:transparent;color:var(--detailColor);font-size:var(--fontSize);
+}
+.profile-action .ico{
+  display:flex;width:66px;height:66px;border-radius:50%;
+  background:var(--buttomBackDW);align-items:center;justify-content:center;
+  margin:0 auto 8px;font-size:28px;
+}
+
+/* ---------- بخش‌ها (کارت) ---------- */
+.profile-section{
+  margin:14px 14px 0;
+  padding:16px 18px;
+  border-radius:16px;
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 4%, var(--cardBack, #fff)),
+    var(--cardBack, #fff));
+  border:1px solid color-mix(in srgb, var(--buttonColor, #f88d00) 12%, transparent);
+  transition:box-shadow .3s ease, transform .3s ease;
+  position:relative;
+}
+.profile-section:hover{
+  box-shadow:
+    0 10px 28px -14px color-mix(in srgb, var(--buttonColor, #f88d00) 50%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--buttonColor, #f88d00) 20%, transparent);
+}
+.profile-section:last-child{
+  margin-bottom:16px;
+}
+
+/* =========================================================
+   آواتار کوچک (خانواده)
+   ========================================================= */
+.avatar,
+.mini-avatar{
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:var(--cardBack, #fff);
+  border:2px solid color-mix(in srgb, var(--buttonColor, #f88d00) 25%, transparent);
+  box-shadow:0 3px 10px -4px rgba(0,0,0,0.15);
+  flex-shrink:0;
+  transition:transform .25s, border-color .25s;
+}
+
+
+
+
+.avatar img, .mini-avatar img{ width:100%; height:100%; object-fit:cover; }
+.avatar svg, .mini-avatar svg{
+  width:36px;
+  height:36px;
+  color:color-mix(in srgb, var(--picColor, #7c4949) 70%, transparent);
+}
+
+.person-name{font-size:12px;line-height:1.35;min-height:20px}
+.person-family-label{font-size:12px;line-height:1.32;min-height:20px}
+.person-years{
+  font-size:11px;color:var(--dateColor);margin-top:1px;transition:0.4s;
+}
+.person-card:hover .person-years{font-size:14px;color:var(--dateSelectColor)}
+
+/* =========================================================
+   آیتم خانواده
+   ========================================================= */
+.family-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:10px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:all .22s cubic-bezier(.2,.9,.3,1.3);
+  margin-bottom:4px;
+  border:1px solid transparent;
+}
+.family-item:last-child{ margin-bottom:0; }
+
+.family-item:hover{
+  background:linear-gradient(90deg,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 10%, transparent),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 3%, transparent));
+  border-color:color-mix(in srgb, var(--buttonColor, #f88d00) 25%, transparent);
+  transform:translateX(-3px);
+}
+.family-item:hover .mini-avatar{
+  transform:scale(1.08);
+  border-color:var(--buttonColor, #f88d00);
+}
+
+
+/*.mini-avatar img{width:100%;height:100%;object-fit:cover}*/
+
+.family-text{ flex:1; min-width:0; }
+.family-name{
+  font-size:14.5px;
+  font-weight:700;
+  color:var(--text, #1d1d1d);
+  margin-bottom:3px;
+  letter-spacing:-.2px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.family-role{
+  font-size:11.5px;
+
+  font-weight:600;
+  display:inline-block;
+  padding:1px 8px;
+  border-radius:999px;
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 13%, transparent);
+  color: #05fd1a;
+}
+
+.family-arrow{
+  font-size:24px;
+  color:color-mix(in srgb, var(--buttonColor, #f88d00) 60%, transparent);
+  font-weight:400;
+  transition:transform .25s, color .25s;
+}
+.family-item:hover .family-arrow{
+  transform:translateX(-4px);
+  color:var(--buttonColor, #f88d00);
+}
+
+.family-text,.family-name,.family-role,.family-arrow{
+  color:var(--text);
+}
+.family-role{
+  color:var(--buttonColor);
+}
+.family-name{
+  color: var(--text);
+}
+
+/* =========================================================
+   حقایق
+   ========================================================= */
+.facts{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:12px 18px;
+  font-size:13px;
+  align-items:center;
+}
+
+.facts .label{
+  color:color-mix(in srgb, var(--text, #333) 55%, transparent);
+  font-weight:700;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.3px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+}
+
+/* آیکون‌های label */
+.facts .label::before{
+  font-size:14px;
+  opacity:.7;
+}
+.facts .label:nth-of-type(1)::before{ content:"🎂"; }  /* تولد */
+.facts .label:nth-of-type(2)::before{ content:"🕯"; }  /* وفات */
+.facts .label:nth-of-type(3)::before{ content:"📍"; }  /* محل */
+
+.facts > div:not(.label){
+  color:var(--nameColorDW, #1d1d1d);
+  font-weight:600;
+  font-size:13.5px;
+  padding:8px 12px;
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 6%, transparent);
+  border-radius:10px;
+  border-right:3px solid color-mix(in srgb, var(--buttonColor, #f88d00) 40%, transparent);
+  color: var(--buttonColor);
+
+}
+.facts,.facts .label{
+  color: var(--text);
+}
+
+
+
+
+
+@media(max-width:700px){
+  .person-name{font-size:11px}
+  .person-years{font-size:10px}
+  .avatar{width:50px;height:50px}
+  .drawer-body{padding:0 22px 35px}
+  .profile-head{grid-template-columns:80px 1fr;gap:15px}
+  .profile-avatar{width:80px;height:80px}
+  .profile-name{font-size:20px}
+  .profile-actions{gap:8px}
+  .profile-action .ico{width:58px;height:58px}
+}
+
+/* ===== Ancestry bar ===== */
+#ancestry-bar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:var(--backDW);padding:10px 20px;
+  border-bottom:2px solid var(--lineDW);
+  font-size:16px;color:var(--nameColorDW);
+  direction:rtl;text-align:right;
+  box-shadow:0 4px 8px rgba(0,0,0,0.295);
+  max-height:var(--jadHight);overflow-y:auto;
+  white-space:nowrap;transition:all 0.4s;
+  position:static;
+}
+#ancestry-bar strong{color:var(--jadAvad)}
+#ancestry-bar .sep{margin:0 8px;font-size:21px;color:var(--jadSpace)}
+#ancestry-bar .anc-side{
+  display:inline-block;padding:3px 9px;margin:0 4px;border-radius:9px;
+  background:var(--jadSpace);color:#fff;font-size:12px;font-weight:bold;
+}
+#ancestry-bar .anc-side.both{background:#047dee}
+
+.highlight .family-role-label{
+  transition:var(--animSelectCard);
+  background:var(--buttonColor);
+  color:var(--text);
+  border:2px solid var(--selectBorder);
+}
+.family-text .family-hiat{display:none}
+
+/* ===== Cross-branch button ===== */
+.goto-branch-btn{
+  position:absolute;top:-13px;left:-13px;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--buttonColor);
+  border:2px solid var(--buttonBlackBack);
+  color:#fff;font-size:15px;padding:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  z-index:6;box-shadow:0 2px 6px rgba(0,0,0,.3);
+  font-family:inherit;transition:transform .2s,background .2s;
+}
+.goto-branch-btn:hover{
+  transform:scale(1.18);
+  background:#ff0000;
+}
+
+/* ===== Gallery ===== */
+/*
+.gallery-open-btn{
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:10px;
+  font-size:15px;
+  
+  
+  color:var(--otherColor);
+  border:2px solid var(--buttonColor);
+  cursor:pointer;
+  background:linear-gradient(145deg,var(--buttonColor) 0%,var(--buttonHoverColor) 100%);
+  box-shadow:
+    0 8px 22px rgba(0,0,0,.5),
+    inset 0 -3px 6px rgba(0,0,0,.28),
+    inset 0 2px 4px rgba(255,255,255,.35);
+  
+  transition: 0.5s all;
+  font-family:inherit;
+
+  
+}
+.gallery-open-btn:hover{
+  background:linear-gradient(145deg,var(--otherButtonColor) 0%,var(--otherButtonHoverColor) 100%);
+  box-shadow:
+    0 10px 26px var(--buttonColor),
+    inset 0 -3px 6px rgba(0,0,0,.3),
+    inset 0 2px 4px rgba(255,255,255,.4);
+  color: var(--text);
+
+  transition: 0.5s all;
+
+}
+*/
+
+
+/* =========================================================
+   دکمه گالری
+   ========================================================= */
+  
+.gallery-open-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:100%;
+  padding:14px 20px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 60%, #000));
+  color:var(--text2);
+  font-weight:800;
+  font-size:13.5px;
+  cursor:pointer;
+  font-family:inherit;
+  transition:all .25s cubic-bezier(.2,.9,.3,1.3);
+  box-shadow:
+    0 6px 18px -6px color-mix(in srgb, var(--buttonColor, #f88d00) 60%, transparent),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+  letter-spacing:-.2px;
+  position:relative;
+  overflow:hidden;
+}
+
+.gallery-open-btn::before{
+  content:"🖼";
+  font-size:16px;
+}
+
+.gallery-open-btn:hover{
+  background:linear-gradient(135deg,
+    var(--buttonHoverColor, #d97000),
+    color-mix(in srgb, var(--buttonHoverColor, #d97000) 60%, #000));
+  transform:translateY(-2px);
+  box-shadow:
+    0 10px 24px -8px color-mix(in srgb, var(--buttonColor, #f88d00) 70%, transparent),
+    inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+.gallery-open-btn:active{
+  transform:translateY(0) scale(.98);
+}
+/*
+
+
+.gallery-modal{
+  position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.65);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.gallery-modal[hidden]{display:none}
+.gallery-content{
+  background:#fff;border-radius:14px;width:720px;max-width:92vw;
+  max-height:85vh;display:flex;flex-direction:column;overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+}
+.gallery-header{
+  padding:12px 18px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid #e4e4e4;font-weight:bold;font-size:17px;color:var(--textDW);
+}
+.gallery-grid{
+  padding:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+  gap:10px;overflow:auto;
+}
+.gallery-grid img{
+  width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer;
+  transition:transform .2s;background:#eee;
+}
+.gallery-grid img:hover{transform:scale(1.05)}
+.gallery-viewer{
+  position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.94);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.gallery-viewer[hidden]{
+display:none;
+}
+
+.gallery-viewer img{max-width:95vw;max-height:92vh;object-fit:contain;border-radius:6px}
+
+
+.gallery-viewer-close{
+  position:absolute;
+  top:20px;right:20px;
+  width:44px;height:44px;
+  border-radius:50%;
+  background:var(--buttonHoverColor);
+  border:0;
+  font-size:28px;
+  line-height:1;
+  cursor:pointer;
+  color:#000;
+  font-weight:bold;
+  transition: 0.5s ease-in;
+}
+
+*/
+
+.gallery-header button{
+  border:0;
+  background:transparent;
+  font-size:30px;
+  line-height:1;
+  color:#333;
+border-radius:50%;
+  cursor:pointer;
+  
+  transition: 0.5s ease-in-out;
+}
+
+.gallery-header button:hover{
+  cursor:pointer;
+  background: var(--otherColor);
+  color: var(--buttonColor);
+  transition: 0.5s ease-out;
+border-radius: 10%;
+
+}
+
+
+
+/* ========= Profile Photo Lightbox ========= */
+.photo-lightbox{
+  position:fixed;inset:0;z-index:400;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,0);
+  pointer-events:none;
+  transition:background .4s ease;
+}
+.photo-lightbox.open{
+  background:radial-gradient(circle at center, rgba(0,0,0,.28) 0%, rgba(0,0,0,.78) 100%);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  pointer-events:auto;
+}
+.photo-lightbox img{
+  max-width:92vw;max-height:88vh;
+  object-fit:contain;
+  transform:scale(.25) translateY(60px) rotate(-4deg);
+  opacity:0;
+  transition:
+    transform .55s cubic-bezier(.18,.9,.28,1.25),
+    opacity .35s ease;
+  filter:drop-shadow(0 25px 55px rgba(0,0,0,.7));
+  user-select:none;-webkit-user-select:none;
+  -webkit-user-drag:none;
+  pointer-events:none;
+}
+.photo-lightbox.open img{
+  transform:scale(1) translateY(0) rotate(0);
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* دکمه‌ی بستن */
+.photo-lightbox-close{
+  position:absolute;
+  top:24px;
+  left:24px;
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  font-size:26px;
+  font-weight:700;
+  line-height:1;
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+
+  opacity:0;
+  transform:scale(.4) rotate(-120deg);
+  color:#fff;
+  border:2px solid rgba(255,255,255,.9);
+  cursor:pointer;
+  background:linear-gradient(145deg,var(--buttonColor) 0%,var(--buttonHoverColor) 100%);
+  box-shadow:
+    0 8px 22px rgba(0,0,0,.5),
+    inset 0 -3px 6px rgba(0,0,0,.28),
+    inset 0 2px 4px rgba(255,255,255,.35);
+  
+  transition:
+    opacity .3s ease .18s,
+    transform .5s cubic-bezier(.2,.9,.3,1.5) .18s,
+    background .2s ease, box-shadow .2s ease;
+  font-family:inherit;
+
+
+
+}
+.photo-lightbox.open .photo-lightbox-close{
+  opacity:1;
+  transform:scale(1) rotate(0);
+}
+.photo-lightbox-close:hover{
+  background:linear-gradient(145deg,var(--otherButtonColor) 0%,var(--otherButtonHoverColor) 100%);
+  box-shadow:
+    0 10px 26px var(--buttonColor),
+    inset 0 -3px 6px rgba(0,0,0,.3),
+    inset 0 2px 4px rgba(255,255,255,.4);
+  color: var(--text);
+}
+.photo-lightbox-close:active{
+  transform:scale(.9) rotate(0);
+}
+.photo-lightbox-close::before{
+  content:"";
+  position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.35);
+  opacity:0;transition:opacity .3s, transform .3s;
+  transform:scale(.85);
+  pointer-events:none;
+}
+.photo-lightbox-close:hover::before{
+  opacity:1;transform:scale(1);
+}
+
+/* نشانگر zoom روی آواتار پروفایل */
+.profile-avatar{cursor:zoom-in;transition:transform .25s ease, box-shadow .25s ease}
+.profile-avatar:hover{
+  transform:scale(1.07);
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+}
+.profile-avatar:active{transform:scale(.98)}
+
+/* ===== دکمه پرش بین شاخه‌ها ===== */
+.goto-branch-btn{
+  position:absolute;
+  top:-8px;
+  left:-8px;
+  width:28px;
+  height:28px;
+  border:2px solid #fff;
+  border-radius:50%;
+  background:var(--buttonColor);
+  color:#fff;
+  font-size:15px;
+  font-weight:900;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.35);
+  z-index:15;
+  padding:0;
+  transition:transform .2s;
+  font-family:inherit;
+}
+.goto-branch-btn:hover{
+  background:linear-gradient(135deg,
+    var(--buttonHoverColor,#f88d00),
+    color-mix(in srgb, var(--buttonHoverColor,#f88d00) 60%, #000));
+  transform:scale(1.8) rotate(180deg);
+  box-shadow:0 6px 18px color-mix(in srgb, var(--buttonHoverColor,#d97000) 75%, transparent);
+  animation: none;
+}
+
+/* ===== منوی انتخاب شاخه ===== */
+.branch-menu{
+  position:fixed;
+  z-index:1000;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,0,0,0.06);
+  min-width:280px;
+  max-width:min(800px, 172vw);
+  max-height:70vh;
+  overflow-y:auto;
+  animation:branchMenuIn .2s ease;
+  font-family:inherit;
+  padding:6px;
+  direction:rtl;
+}
+@keyframes branchMenuIn{
+  from{opacity:0; transform:translateY(-6px) scale(.96)}
+  to  {opacity:1; transform:translateY(0)    scale(1)}
+}
+.branch-menu-header{
+  padding:10px 12px;
+  font-size:13px;
+  font-weight:700;
+  color:#555;
+  border-bottom:1px solid #eee;
+  margin-bottom:6px;
+}
+.branch-menu-list{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  width: 100%;
+}
+.branch-menu-item{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  padding:10px 12px;
+  border:0;
+  background:transparent;
+  border-radius:10px;
+  text-align:right;
+  cursor:pointer;
+  transition:background .15s;
+  font-family:inherit;
+}
+.branch-menu-item:hover{
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--buttonHoverColor,#f88d00) 12%, var(--cardBack,#fff)),
+    color-mix(in srgb, var(--buttonHoverColor,#f88d00) 4%, var(--cardBack,#fff)));
+  border-color: color-mix(in srgb, var(--buttonHoverColor,#f88d00) 45%, transparent);
+  box-shadow: 
+    0 8px 22px -8px color-mix(in srgb, var(--buttonHoverColor,#f88d00) 50%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--buttonHoverColor,#f88d00) 30%, transparent);
+}
+.branch-menu-item:hover::before{
+  background:linear-gradient(135deg,
+    var(--buttonHoverColor,#d97000),
+    color-mix(in srgb, var(--buttonHoverColor,#d97000) 60%, #000));
+  transform: translateY(-50%) scale(1.12);
+}
+.branch-menu-item.current{
+  background:rgba(4,125,238,0.08);
+  cursor:default;
+  opacity:.75;
+}
+.branch-item-title{
+  font-size:13px;
+  font-weight:700;
+  color:#222;
+}
+.branch-menu-item.current .branch-item-title{
+  color:var();
+}
+.branch-item-label{
+  font-size:11px;
+  color:#555;
+  line-height:1.8;
+  direction:rtl;
+  white-space: pre-line;
+  text-align: right;
+  padding-top: 4px;
+}
+
+
+
+
+
+
+
+/* =========================================================
+   پنل ادمین داخل drawer (اگر باز باشه)
+   ========================================================= */
+.admin-section{
+  margin:14px;
+  padding:16px 18px !important;
+  border:2px dashed color-mix(in srgb, var(--buttonColor, #f88d00) 45%, transparent) !important;
+  border-radius:16px !important;
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 8%, var(--cardBack, #fff)),
+    var(--cardBack, #fff)) !important;
+}
+.admin-section .section-title{
+  color:var(--buttonColor, #f88d00) !important;
+  border-bottom-color:color-mix(in srgb, var(--buttonColor, #f88d00) 30%, transparent) !important;
+}
+.admin-section .section-title::before{
+  background:var(--buttonColor, #f88d00) !important;
+}
+.admin-btn-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+.admin-btn-grid button{
+  padding:11px;
+  border:0;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+  font-family:inherit;
+  transition:all .2s cubic-bezier(.2,.9,.3,1.3);
+  color:#fff;
+  box-shadow:0 3px 10px -4px rgba(0,0,0,0.2);
+}
+.admin-btn-grid button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px -6px rgba(0,0,0,0.3);
+}
+.admin-btn-grid button:active{
+  transform:translateY(0) scale(.97);
+}
+.admin-btn-grid .btn-add-spouse{
+  background:linear-gradient(135deg,#3a9ee0,#1a7fc0);
+}
+.admin-btn-grid .btn-add-child{
+  background:linear-gradient(135deg,#4cb85c,#2e8b3d);
+}
+.admin-btn-grid .btn-edit{
+  background:linear-gradient(135deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 60%, #000));
+}
+.admin-btn-grid .btn-delete{
+  background:linear-gradient(135deg,#e04747,#b02020);
+  grid-column:1 / -1;
+}
+
+/* =========================================================
+   GALLERY MODAL — هماهنگ با طراحی واحد
+   ========================================================= */
+
+/* ---------- Overlay ---------- */
+.gallery-modal{
+  position:fixed;
+  inset:0;
+  z-index:410;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  animation:adminModalIn .25s ease;
+}
+.gallery-modal[hidden]{ display:none; }
+
+/* ---------- پنجره گالری ---------- */
+.gallery-box,
+.gallery-content{
+  width:100%;
+  max-width:960px;
+  max-height:90vh;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--buttonColor, #f88d00) 3%, var(--cardBack, #fff)),
+      var(--cardBack, #fff));
+  border-radius:20px;
+  padding:0;
+  box-shadow:
+    0 24px 60px -15px rgba(0,0,0,0.5),
+    0 0 0 1px color-mix(in srgb, var(--buttonColor, #f88d00) 20%, transparent),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  animation:adminBoxIn .35s cubic-bezier(.2,.9,.3,1.3);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  color:var(--textDW);
+  font-family:inherit;
+}
+
+/* ---------- هدر گالری (هم‌شکل با drawer-head) ---------- */
+.gallery-header{
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 8%, transparent),
+    transparent);
+  border-bottom:1px solid color-mix(in srgb, var(--buttonColor, #f88d00) 15%, transparent);
+  position:relative;
+  flex-shrink:0;
+}
+.gallery-header::after{
+  content:"";
+  position:absolute;
+  bottom:-1px; left:0; right:0;
+  height:1px;
+  background:linear-gradient(90deg,
+    transparent,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 40%, transparent),
+    transparent);
+}
+
+/* عنوان گالری با آیکون */
+#galleryTitle{
+  font-size:16px;
+  font-weight:800;
+  color:var(--text, #1d1d1d);
+  margin:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  letter-spacing:-.2px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#galleryTitle::before{
+  content:"🖼";
+  font-size:18px;
+  color:var(--text, #f88d00);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 15%, transparent);
+  flex-shrink:0;
+
+}
+
+/* دکمه بستن (هم‌شکل با drawer-close) */
+.gallery-close{
+  width:36px;
+  height:36px;
+  border:0;
+  background:color-mix(in srgb, var(--buttonColor) 8%, transparent);
+  color:var(--text);
+  font-size:22px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  transition:all .25s cubic-bezier(.2,.9,.3,1.5);
+  font-family:inherit;
+  line-height:1;
+  flex-shrink:0;
+}
+.gallery-close:hover{
+  background:#d12b2b;
+  color:#fff;
+  transform:rotate(90deg) scale(1.08);
+}
+.gallery-close:active{
+  transform:rotate(90deg) scale(.92);
+}
+
+/* ---------- گرید گالری ---------- */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+  gap:12px;
+  padding:18px 20px 22px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:
+    color-mix(in srgb, var(--buttonColor, #f88d00) 45%, transparent)
+    transparent;
+}
+.gallery-grid::-webkit-scrollbar{ width:8px; }
+.gallery-grid::-webkit-scrollbar-track{ background:transparent; }
+.gallery-grid::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 45%, transparent);
+  border-radius:4px;
+  border:2px solid transparent;
+  background-clip:content-box;
+}
+
+/* ---------- آیتم عکس ---------- */
+.gallery-grid img{
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:14px;
+  cursor:pointer;
+  display:block;
+  border:1px solid color-mix(in srgb, var(--buttonColor, #f88d00) 12%, transparent);
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 5%, transparent);
+  transition:all .3s cubic-bezier(.2,.9,.3,1.3);
+  position:relative;
+}
+.gallery-grid img:hover{
+  transform:scale(1.04);
+  border-color:var(--buttonColor, #f88d00);
+  box-shadow:
+    0 12px 30px -10px color-mix(in srgb, var(--buttonColor, #f88d00) 55%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--buttonColor, #f88d00) 25%, transparent);
+}
+
+/* =========================================================
+   GALLERY VIEWER (نمایش تمام‌صفحه عکس)
+   ========================================================= */
+.gallery-viewer{
+  position:fixed;
+  inset:0;
+  z-index:411;
+  background:rgba(0,0,0,0.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  opacity:0;
+  transition:opacity .35s ease;
+}
+.gallery-viewer[hidden]{ display:none; }
+.gallery-viewer:not([hidden]){
+  opacity:1;
+}
+
+.gallery-viewer img{
+  max-width:92vw;
+  max-height:88vh;
+  object-fit:contain;
+  border-radius:16px;
+  box-shadow:
+    0 30px 80px -20px rgba(0,0,0,0.8),
+    0 0 0 1px rgba(255,255,255,0.15);
+  animation:galleryViewerIn .4s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes galleryViewerIn{
+  from{opacity:0; transform:scale(.92)}
+  to  {opacity:1; transform:scale(1)}
+}
+
+.gallery-viewer-close{
+  position:absolute;
+  top:20px;
+  right:24px;
+  width:44px;
+  height:44px;
+  border:0;
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+  font-size:26px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  transition:all .25s cubic-bezier(.2,.9,.3,1.5);
+  font-family:inherit;
+  line-height:1;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.gallery-viewer-close:hover{
+  background:#d12b2b;
+  transform:rotate(90deg) scale(1.1);
+}
+.gallery-viewer-close:active{
+  transform:rotate(90deg) scale(.92);
+}
+
+#galleryClose{
+  background: var(--buttonColor);
+  color: var(--text);
+}
+#galleryClose:hover{
+  background: var(--buttonHoverColor);
+  color: var(--text2);
+}
+/* =========================================================
+   موبایل
+   ========================================================= */
+
+
+
+/* =========================================================
+   GALLERY MODAL — هماهنگ با طراحی واحد
+   ========================================================= */
+
+/* ---------- Overlay ---------- */
+.gallery-modal{
+  position:fixed;
+  inset:0;
+  z-index:410;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  animation:adminModalIn .25s ease;
+}
+.gallery-modal[hidden]{ display:none; }
+
+/* ---------- پنجره گالری ---------- */
+.gallery-box,
+.gallery-content{
+  width:100%;
+  max-width:960px;
+  max-height:90vh;
+  background:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--buttonColor, #f88d00) 3%, var(--cardBack, #fff)),
+      var(--cardBack, #fff));
+  border-radius:20px;
+  padding:0;
+  box-shadow:
+    0 24px 60px -15px rgba(0,0,0,0.5),
+    0 0 0 1px color-mix(in srgb, var(--buttonColor, #f88d00) 20%, transparent),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  animation:adminBoxIn .35s cubic-bezier(.2,.9,.3,1.3);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  color:var(--textDW);
+  font-family:inherit;
+}
+
+/* ---------- هدر گالری (هم‌شکل با drawer-head) ---------- */
+.gallery-header{
+  padding:16px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 8%, transparent),
+    transparent);
+  border-bottom:1px solid color-mix(in srgb, var(--buttonColor, #f88d00) 15%, transparent);
+  position:relative;
+  flex-shrink:0;
+}
+.gallery-header::after{
+  content:"";
+  position:absolute;
+  bottom:-1px; left:0; right:0;
+  height:1px;
+  background:linear-gradient(90deg,
+    transparent,
+    color-mix(in srgb, var(--buttonColor, #f88d00) 40%, transparent),
+    transparent);
+}
+
+/* عنوان گالری با آیکون */
+#galleryTitle{
+  font-size:16px;
+  font-weight:800;
+  color:var(--text, #1d1d1d);
+  margin:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  letter-spacing:-.2px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#galleryTitle::before{
+  content:"🖼";
+  font-size:18px;
+  color:var(--text, #f88d00);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 15%, transparent);
+  flex-shrink:0;
+}
+
+/* دکمه بستن (هم‌شکل با drawer-close) */
+.gallery-close{
+  width:36px;
+  height:36px;
+  border:0;
+  background:color-mix(in srgb, var(--textDW) 8%, transparent);
+  color:var(--textDW);
+  font-size:22px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  transition:all .25s cubic-bezier(.2,.9,.3,1.5);
+  font-family:inherit;
+  line-height:1;
+  flex-shrink:0;
+}
+.gallery-close:hover{
+  background:#d12b2b;
+  color:#fff;
+  transform:rotate(90deg) scale(1.08);
+}
+.gallery-close:active{
+  transform:rotate(90deg) scale(.92);
+}
+
+/* ---------- گرید گالری ---------- */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+  gap:12px;
+  padding:18px 20px 22px;
+  overflow-y:auto;
+  scrollbar-width:thin;
+  scrollbar-color:
+    color-mix(in srgb, var(--buttonColor, #f88d00) 45%, transparent)
+    transparent;
+}
+.gallery-grid::-webkit-scrollbar{ width:8px; }
+.gallery-grid::-webkit-scrollbar-track{ background:transparent; }
+.gallery-grid::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 45%, transparent);
+  border-radius:4px;
+  border:2px solid transparent;
+  background-clip:content-box;
+}
+
+/* ---------- آیتم عکس ---------- */
+.gallery-grid img{
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:14px;
+  cursor:pointer;
+  display:block;
+  border:1px solid color-mix(in srgb, var(--buttonColor, #f88d00) 12%, transparent);
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 5%, transparent);
+  transition:all .3s cubic-bezier(.2,.9,.3,1.3);
+  position:relative;
+}
+.gallery-grid img:hover{
+  transform:scale(1.04);
+  border-color:var(--buttonColor, #f88d00);
+  box-shadow:
+    0 12px 30px -10px color-mix(in srgb, var(--buttonColor, #f88d00) 55%, transparent),
+    0 0 0 3px color-mix(in srgb, var(--buttonColor, #f88d00) 25%, transparent);
+}
+
+/* =========================================================
+   GALLERY VIEWER (نمایش تمام‌صفحه عکس)
+   ========================================================= */
+.gallery-viewer{
+  position:fixed;
+  inset:0;
+  z-index:412;
+  background:rgba(0,0,0,0.92);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  opacity:0;
+  transition:opacity .35s ease;
+}
+.gallery-viewer[hidden]{ display:none; }
+.gallery-viewer:not([hidden]){
+  opacity:1;
+}
+
+.gallery-viewer img{
+  max-width:92vw;
+  max-height:88vh;
+  object-fit:contain;
+  border-radius:16px;
+  box-shadow:
+    0 30px 80px -20px rgba(0,0,0,0.8),
+    0 0 0 1px rgba(255,255,255,0.15);
+  animation:galleryViewerIn .4s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes galleryViewerIn{
+  from{opacity:0; transform:scale(.92)}
+  to  {opacity:1; transform:scale(1)}
+}
+
+.gallery-viewer-close{
+  position:absolute;
+  top:20px;
+  right:24px;
+  width:44px;
+  height:44px;
+  border:0;
+  background:rgba(255,255,255,0.12);
+  color:#fff;
+  font-size:26px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  transition:all .25s cubic-bezier(.2,.9,.3,1.5);
+  font-family:inherit;
+  line-height:1;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.gallery-viewer-close:hover{
+  background:#d12b2b;
+  transform:rotate(90deg) scale(1.1);
+}
+.gallery-viewer-close:active{
+  transform:rotate(90deg) scale(.92);
+}
+
+
+/* ---------- دکمه‌های tool در topbar ---------- */
+.tool-btn{
+  width:40px;
+  height:40px;
+  border:0;
+  border-radius:11px;
+  
+  color:var(--textDW, #000);
+  font-size:18px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .22s cubic-bezier(.2,.9,.3,1.3);
+  font-family:inherit;
+  padding:0;
+  flex-shrink:0;
+  background:color-mix(in srgb, var(--buttonColor, #f88d00) 25%, transparent);
+
+}
+.tool-btn:hover{
+  background:linear-gradient(135deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 60%, #000));
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px -6px color-mix(in srgb, var(--buttonColor, #f88d00) 60%, transparent);
+}
+.tool-btn:active{ transform:translateY(0) scale(.95); }
+
+/* کارت فیلترشده */
+.person-card.filtered-out{
+  opacity:.15;
+  pointer-events:none;
+  filter:grayscale(1);
+}
+
+/*=======================================================================================================*/
+
+
+
+/* ---------- ادیتور خانواده ---------- */
+.editor-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(3px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.editor-content {
+  background: var(--cardBack, #fff);
+  color: var(--text, #333);
+  border-radius: 14px;
+  width: min(760px, 100%);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  overflow: hidden;
+}
+.editor-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid #e5e5e5;
+  background: var(--topTab, #f5f5f5);
+}
+.editor-header h3 { margin: 0; font-size: 16px; }
+.editor-close {
+  background: transparent; border: 0; font-size: 26px; cursor: pointer;
+  line-height: 1; color: #666; padding: 0 8px;
+}
+.editor-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+.editor-section { margin-bottom: 20px; }
+.editor-section h4 { margin: 0 0 10px; font-size: 14px; color: var(--buttonColor); }
+.editor-empty { color: #999; font-size: 13px; padding: 8px 0; }
+
+.spouses-list, .children-list { display: flex; flex-direction: column; gap: 8px; }
+
+.spouse-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; background: #f9f9f9; border-radius: 8px;
+  border: 1px solid #eee;
+}
+.spouse-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr 90px 130px;
+  gap: 6px; flex: 1; align-items: center;
+}
+.spouse-fields input,
+.spouse-fields select {
+  padding: 6px 8px; border-radius: 6px; border: 1px solid #ccc;
+  font-family: inherit; font-size: 13px; min-width: 0;
+}
+.editor-badge {
+  background: #ff9800; color: #fff; padding: 2px 8px;
+  border-radius: 10px; font-size: 10px;
+}
+.editor-remove {
+  background: #e53935; color: #fff; border: 0;
+  border-radius: 50%; width: 28px; height: 28px;
+  cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+}
+.editor-btn {
+  padding: 10px 18px; border: 0; border-radius: 8px;
+  font-family: inherit; cursor: pointer; font-size: 14px;
+}
+.editor-btn-add {
+  background: var(--buttonColor); color: #fff;
+  width: 100%; margin-top: 8px;
+}
+.editor-btn-add:hover { background: var(--buttonHoverColor); }
+
+.child-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 10px; background: #f9f9f9; border-radius: 8px;
+  border: 1px solid #eee;
+}
+.child-name { flex: 1; font-weight: 500; }
+.child-assign {
+  min-width: 200px; padding: 6px 8px; border-radius: 6px;
+  border: 1px solid #ccc; font-family: inherit; font-size: 13px;
+}
+
+.editor-footer {
+  display: flex; gap: 10px; justify-content: flex-end;
+  padding: 12px 18px; border-top: 1px solid #e5e5e5;
+  background: var(--topTab, #f5f5f5);
+}
+.editor-btn-save {
+  background: var(--buttonColor); color: #fff;
+}
+.editor-btn-save:hover { background: var(--buttonHoverColor); }
+.editor-btn-cancel {
+  background: #e0e0e0; color: #333;
+}
+
+/* ---------- دکمه ویرایش در پنل ---------- */
+.edit-family-btn {
+  display: inline-block;
+  margin: 8px 0;
+  padding: 8px 14px;
+  background: var(--buttonColor);
+  color: #fff;
+  border: 0; border-radius: 8px;
+  cursor: pointer; font-family: inherit; font-size: 13px;
+}
+.edit-family-btn:hover { background: var(--buttonHoverColor); }
+
+/* ---------- دکمه‌های شناور ---------- */
+.tools-fab {
+  position: fixed;
+  bottom: 20px; left: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+  z-index: 500;
+}
+.tool-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--buttonColor);
+  color: #fff;
+  border: 0; cursor: pointer;
+  font-size: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  transition: transform .15s;
+}
+.tool-btn:hover {
+  background: var(--buttonHoverColor);
+  transform: scale(1.06);
+}
+.spouse-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.spouse-block > .children-panel {
+  margin-top: 6px;
+}
+.person-card.spouse-unknown {
+  opacity: .65;
+  border-style: dashed;
+}
+.no-children-indicator {
+  color: #bbb;
+  font-size: 14px;
+  align-self: center;
+}
+
+/* موبایل */
+@media (max-width: 600px){
+  .spouse-fields { grid-template-columns: 1fr 1fr; }
+  .child-assign { min-width: 140px; }
+}
+
+
+
+
+/*===========================================================================================================*/
+
+
+
+
+@media (max-width:700px){
+  
+}
+
+/* =========================================================
+   موبایل
+   ========================================================= */
+@media (max-width:700px){
+  .gallery-modal{ padding:12px; }
+  .gallery-box,
+  .gallery-content{
+    border-radius:18px;
+    max-height:92vh;
+  }
+  .gallery-header{ padding:14px 16px; }
+  #galleryTitle{ font-size:14.5px; }
+  #galleryTitle::before{
+    width:28px;
+    height:28px;
+    font-size:16px;
+  }
+  .gallery-close{ width:32px; height:32px; font-size:20px; }
+  .gallery-grid{
+    grid-template-columns:repeat(auto-fill, minmax(110px, 1fr));
+    gap:8px;
+    padding:14px 16px 18px;
+  }
+  .gallery-grid img{ border-radius:10px; }
+  .gallery-viewer{ padding:16px; }
+  .gallery-viewer-close{
+    width:38px;
+    height:38px;
+    font-size:22px;
+    top:12px;
+    right:12px;
+  }
+  .tool-btn{ width:36px; height:36px; font-size:16px; }
+}
+
+
+.drawer-close{
+  background:var(--searchBack);
+  color:var(--text);
+}
+.gallery-viewer-close{
+  background:var(--searchBack);
+  color:var(--text);
+}
+
+
+/* ============================================================
+   1) Person row (خود شخص + دکمه +)
+   ============================================================ */
+.person-row {
+  display: flex;
+  flex-direction: column; /* تغییر از row به column */
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 2px; /* فاصله بین کارت و دکمه + */
+}
+
+/* ============================================================
+   2) Marriage link — دکمه‌ی گرد
+   ============================================================ */
+.person-row > .marriage-link::before{
+  display:none;
+}
+.person-row > .marriage-link{
+  position:relative;
+  top:0;
+  flex:0 0 auto;
+  border-color:var(--buttonColor, #f88d00);
+  transition:all .2s cubic-bezier(.2,.9,.3,1.4);
+}
+.person-row > .marriage-link {
+  position: relative;
+  top: -20px;
+  margin: 0;
+  z-index: 99;
+}
+.person-row > .marriage-link span{
+  color:var(--buttonColor, #f88d00);
+  font-weight:800;
+  font-size:20px;
+  line-height:1;
+}
+.person-row > .marriage-link.has-children:hover{
+  background:var(--buttonColor, #f88d00);
+  transform:scale(1.15);
+}
+.person-row > .marriage-link.has-children:hover span{
+  color:#fff;
+}
+.person-row > .marriage-link:not(.has-children) span{
+  color:#999;
+  font-size:14px;
+}
+
+/* ============================================================
+   3) Spouses panel — ⭐ افقی (همه همسران در یک ردیف)
+   ============================================================ */
+.spouses-panel{
+  display:flex;
+  flex-direction:row;             /* ⭐ ردیف افقی */
+  justify-content:center;
+  align-items:flex-start;         /* از بالا تراز شوند */
+  flex-wrap:nowrap;               /* در یک خط بمانند */
+  gap:30px;
+  margin-top:24px;
+  position:relative;
+  transition: 1s all;
+  opacity: 1;
+}
+.spouses-panel[hidden]{
+  display:none !important;
+  opacity: 0;
+}
+.spouses-panel:not([hidden]){
+  display:flex;
+  opacity: 1;
+}
+
+/* ============================================================
+   4) Spouse block — هر همسر: کارت + دکمه + فرزندان زیر آن
+   ============================================================ */
+
+
+
+/* ⭐ داخل هر بلوک همسر: کارت بالا، + پایین (نه کنارش) */
+.spouse-block > .person-row{
+  flex-direction:column;
+  gap:6px;
+}
+
+/* ============================================================
+   5) Children panel داخل هر همسر
+   ============================================================ */
+.spouse-block > .children-panel{
+  width:100%;
+  margin-top:8px;
+  transition: 1s all;
+  opacity: 1;
+}
+.spouse-block > .children-panel:not([hidden]){
+  display:block;
+  opacity: 1;
+ 
+}
+.spouse-block > .children-panel[hidden]{
+  display:none !important;
+  opacity: 0;
+}
+.spouse-block > .children-panel > .children-row{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:var(--gap-x, 22px);
+  padding-top:var(--gap-y, 30px);
+  position:relative;
+
+
+}
+
+
+/* ============================================================
+   6) Unknown spouse card
+   ============================================================ */
+.person-card.spouse-unknown{
+  opacity:.7;
+  border-style:dashed;
+  border-color:#999;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:var(--card-h);
+  cursor:default;
+}
+.person-card.spouse-unknown .person-name{
+  color:#888;
+  font-style:italic;
+  font-size:13px;
+}
+.person-card.spouse-unknown:hover{
+  transform:none;
+  box-shadow:0 2px 7px #00000012;
+}
+
+/* ============================================================
+   7) No children indicator (♥)
+   ============================================================ */
+.no-children-indicator{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  color:#bbb;
+  font-size:14px;
+  flex-shrink:0;
+  background:color-mix(in srgb, var(--textDW, #333) 5%, transparent);
+}
+
+/* ============================================================
+   8) Custom role label (توافق / قرارداد / دستی)
+   ============================================================ */
+.family-role-label.custom-role{
+  background:linear-gradient(135deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 65%, #000));
+  color:#fff;
+  border-color:var(--buttonColor, #f88d00);
+  box-shadow:0 2px 8px -2px color-mix(in srgb, var(--buttonColor) 50%, transparent);
+}
+
+.profile-role-badge{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  background:linear-gradient(135deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 60%, #000));
+  color:#fff;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.3px;
+  margin:4px 0 10px;
+  box-shadow:0 3px 10px -3px color-mix(in srgb, var(--buttonColor) 60%, transparent);
+}
+
+/* ============================================================
+   9) Edit family button (در پنل شخص)
+   ============================================================ */
+.edit-family-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:12px 0 8px;
+  padding:10px 18px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(135deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor, #f88d00) 60%, #000));
+  color:#fff;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .25s cubic-bezier(.2,.9,.3,1.3);
+  box-shadow:0 4px 14px -4px color-mix(in srgb, var(--buttonColor) 60%, transparent);
+}
+.edit-family-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px -6px color-mix(in srgb, var(--buttonColor) 70%, transparent);
+}
+.edit-family-btn:active{
+  transform:translateY(0) scale(.97);
+}
+
+/* ============================================================
+   10) Family Editor Modal
+   ============================================================ */
+.editor-modal{
+  position:fixed;
+  inset:0;
+  z-index:9000;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  animation:editorModalIn .25s ease;
+  font-family:inherit;
+}
+@keyframes editorModalIn{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+.editor-content{
+  background:var(--cardBack, #fff);
+  color:var(--textDW, #333);
+  width:min(780px, 100%);
+  max-height:92vh;
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:
+    0 30px 80px -20px rgba(0,0,0,0.6),
+    0 0 0 1px color-mix(in srgb, var(--buttonColor) 22%, transparent);
+  animation:editorContentIn .3s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes editorContentIn{
+  from{opacity:0; transform:translateY(20px) scale(.97)}
+  to{opacity:1; transform:translateY(0) scale(1)}
+}
+
+.editor-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 20px;
+  border-bottom:1px solid color-mix(in srgb, var(--buttonColor) 15%, transparent);
+  background:linear-gradient(180deg,
+    color-mix(in srgb, var(--buttonColor) 8%, transparent),
+    transparent);
+}
+.editor-header h3{
+  margin:0;
+  font-size:16px;
+  font-weight:800;
+  color:var(--nameColorDW, #1d1d1d);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.editor-header h3::before{
+  content:"👨‍👩‍👧";
+  font-size:18px;
+}
+.editor-close{
+  width:36px;
+  height:36px;
+  border:0;
+  background:color-mix(in srgb, var(--textDW, #333) 8%, transparent);
+  color:var(--textDW, #333);
+  font-size:22px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  line-height:1;
+  transition:all .25s cubic-bezier(.2,.9,.3,1.5);
+}
+.editor-close:hover{
+  background:#d12b2b;
+  color:#fff;
+  transform:rotate(90deg) scale(1.08);
+}
+
+.editor-body{
+  padding:18px 20px;
+  overflow-y:auto;
+  flex:1;
+  scrollbar-width:thin;
+}
+.editor-section{
+  margin-bottom:22px;
+}
+.editor-section:last-child{
+  margin-bottom:0;
+}
+.editor-section h4{
+  margin:0 0 12px;
+  font-size:13px;
+  font-weight:800;
+  color:var(--buttonColor, #f88d00);
+  letter-spacing:.2px;
+  text-transform:uppercase;
+}
+.editor-empty{
+  padding:16px;
+  color:#999;
+  font-size:13px;
+  text-align:center;
+  font-style:italic;
+  background:color-mix(in srgb, var(--buttonColor) 4%, transparent);
+  border-radius:10px;
+}
+
+.spouses-list,
+.children-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.spouse-item{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--buttonColor) 4%, var(--cardBack, #fff)),
+    var(--cardBack, #fff));
+  border:1px solid color-mix(in srgb, var(--buttonColor) 15%, transparent);
+  transition:all .2s;
+}
+.spouse-item:hover{
+  border-color:color-mix(in srgb, var(--buttonColor) 35%, transparent);
+  box-shadow:0 4px 14px -6px color-mix(in srgb, var(--buttonColor) 30%, transparent);
+}
+.spouse-fields{
+  display:grid;
+  grid-template-columns:1fr 1fr 100px 150px;
+  gap:8px;
+  flex:1;
+  align-items:center;
+}
+.spouse-fields input,
+.spouse-fields select{
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid color-mix(in srgb, var(--textDW, #333) 15%, transparent);
+  font-family:inherit;
+  font-size:13px;
+  background:var(--cardBack, #fff);
+  color:var(--textDW, #333);
+  transition:all .2s;
+  min-width:0;
+}
+.spouse-fields input:focus,
+.spouse-fields select:focus{
+  outline:none;
+  border-color:var(--buttonColor, #f88d00);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--buttonColor) 20%, transparent);
+}
+.editor-badge{
+  display:inline-block;
+  padding:2px 8px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff9800,#f57c00);
+  color:#fff;
+  font-size:10px;
+  font-weight:800;
+  white-space:nowrap;
+  justify-self:start;
+}
+.editor-remove{
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:50%;
+  background:linear-gradient(135deg,#e53935,#b71c1c);
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  line-height:1;
+  flex-shrink:0;
+  transition:all .2s cubic-bezier(.2,.9,.3,1.5);
+  box-shadow:0 2px 8px -2px rgba(229,57,53,0.5);
+}
+.editor-remove:hover{
+  transform:scale(1.12) rotate(90deg);
+  background:linear-gradient(135deg,#d32f2f,#8b0000);
+}
+
+.editor-btn{
+  padding:10px 20px;
+  border:0;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .2s cubic-bezier(.2,.9,.3,1.3);
+}
+.editor-btn:active{
+  transform:scale(.97);
+}
+.editor-btn-add{
+  width:100%;
+  margin-top:10px;
+  background:linear-gradient(135deg,
+    color-mix(in srgb, var(--buttonColor) 12%, var(--cardBack, #fff)),
+    color-mix(in srgb, var(--buttonColor) 6%, var(--cardBack, #fff)));
+  color:var(--buttonColor, #f88d00);
+  border:1.5px dashed var(--buttonColor, #f88d00);
+}
+.editor-btn-add:hover{
+  background:linear-gradient(135deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor) 60%, #000));
+  color:#fff;
+  border-style:solid;
+}
+
+.child-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:color-mix(in srgb, var(--buttonColor) 3%, transparent);
+  border:1px solid color-mix(in srgb, var(--buttonColor) 10%, transparent);
+}
+.child-name{
+  flex:1;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--nameColorDW, #1d1d1d);
+}
+.child-assign{
+  min-width:220px;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid color-mix(in srgb, var(--textDW, #333) 15%, transparent);
+  font-family:inherit;
+  font-size:13px;
+  background:var(--cardBack, #fff);
+  color:var(--textDW, #333);
+  transition:all .2s;
+}
+.child-assign:focus{
+  outline:none;
+  border-color:var(--buttonColor, #f88d00);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--buttonColor) 20%, transparent);
+}
+
+.editor-footer{
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  padding:14px 20px;
+  border-top:1px solid color-mix(in srgb, var(--buttonColor) 15%, transparent);
+  background:linear-gradient(180deg,
+    transparent,
+    color-mix(in srgb, var(--buttonColor) 5%, transparent));
+}
+.editor-btn-save{
+  background:linear-gradient(135deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor) 60%, #000));
+  color:#fff;
+  box-shadow:0 4px 14px -4px color-mix(in srgb, var(--buttonColor) 60%, transparent);
+}
+.editor-btn-save:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px -6px color-mix(in srgb, var(--buttonColor) 70%, transparent);
+}
+.editor-btn-cancel{
+  background:color-mix(in srgb, var(--textDW, #333) 10%, transparent);
+  color:var(--textDW, #333);
+}
+.editor-btn-cancel:hover{
+  background:color-mix(in srgb, var(--textDW, #333) 20%, transparent);
+}
+
+/* ============================================================
+   11) Floating tools (Export / Reset)
+   ============================================================ */
+.tools-fab{
+  position:fixed;
+  bottom:calc(80px + env(safe-area-inset-bottom, 0px));
+  left:20px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  z-index:500;
+}
+.tool-btn{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:0;
+  background:linear-gradient(135deg,
+    var(--buttonColor, #f88d00),
+    color-mix(in srgb, var(--buttonColor) 60%, #000));
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 18px -4px rgba(0,0,0,0.35);
+  transition:all .2s cubic-bezier(.2,.9,.3,1.4);
+  padding:0;
+}
+.tool-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 8px 22px -4px rgba(0,0,0,0.45);
+}
+.tool-btn:active{
+  transform:scale(.95);
+}
+
+/* ============================================================
+   12) Responsive (Mobile)
+   ============================================================ */
+@media (max-width:900px){
+  /* در نمایشگر کوچک، اگر همسران زیاد بودند، امکان اسکرول افقی */
+  .spouses-panel{
+    gap:20px;
+    justify-content:flex-start;
+    padding:0 8px;
+  }
+}
+@media (max-width:600px){
+  .editor-modal{ padding:0; }
+  .editor-content{
+    width:100%;
+    height:100vh;
+    max-height:100vh;
+    border-radius:0;
+  }
+  .spouse-item{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .spouse-fields{
+    grid-template-columns:1fr 1fr;
+  }
+  .editor-remove{
+    align-self:flex-end;
+  }
+  .child-item{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .child-assign{
+    min-width:unset;
+    width:100%;
+  }
+  .spouse-block{
+    padding:10px 12px;
+  }
+  .spouses-panel{
+    gap:16px;
+  }
+  .tools-fab{
+    bottom:calc(72px + env(safe-area-inset-bottom, 0px));
+    left:12px;
+  }
+  .tool-btn{
+    width:42px;
+    height:42px;
+    font-size:18px;
+  }
+}
+
+/* ============================================================
+   ⭐ خط ازدواج (شخص → همسران): نقطه‌چین صورتی
+   ============================================================ */
+.connector-layer path.conn-marriage {
+  fill: none;
+  stroke: #e91e63;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: dashFlow 3s linear infinite;
+   animation: anim1 1s ease;
+
+  
+}
+@keyframes dashFlow{
+  from{ stroke-dashoffset: 0; }
+  to  { stroke-dashoffset: -24; }
+}
+@keyframes dashFlow1{
+  from{ border-width: 5px; }
+  to  { border-width: 10px; }
+}
+/* ⭐ خط فرزندان: خط ساده قبلی */
+.connector-layer path.conn-children{
+  fill: none;
+  stroke: var(--tree-line, #030303);
+  stroke-width: var(--lineSize, 4);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 1;
+}
+
+/* ⭐ قلب وسط خط ازدواج */
+.connector-layer text.conn-heart{
+
+  fill: #e91e63;
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Arial Unicode MS", serif;
+  font-size: 20px;
+  font-weight: 900;
+  dominant-baseline: central;
+  text-anchor: middle;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(233,30,99,0.45));
+  user-select: none;
+}
+
+.viewer-goto-btn{
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255,0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255,0.3);
+  color: #fff;
+  font-size: 15px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2,0.9,0.3,1.3);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0,0.5);
+  z-index: 10;
+}
+.viewer-goto-btn span{
+  color: var(--buttonColor,#f88d00);
+  font-size: 16px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0,0.5);
+}
+.viewer-goto-btn:hover{
+  background:var(--buttonColor,#f88d00);
+  border-color: var(--buttonColor,#f88d00);
+  transform: translateX(-50%) translateY(-5px);
+  box-shadow: 0 15px 40px -10px var(--buttonColor , #f88d00);
+  color: #fff;
+}
+.viewer-goto-btn:hover span{
+  color: #00ff95;
+}
+.viewer-goto-btn:active{
+  transform:translateX(-50%)  translateY(-4px) scale(0.9);
+}
+.album-viewer-nav{
+  transform: translateX(-50%);
+  gap: 8px;
+  background: rgba(255, 255, 255,0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255,0.3);
+  color: #fff;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2,0.9,0.3,1.3);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0,0.5);
+}
+
+.avatar:has(img){
+  transition: transform 0.2s ease;
+}
+.avatar:has(img):hover{
+  transform:  scale(1.05);
+}
+
+
+
+/* ============================================================
+   ⭐ افکت پالس (رادار) برای نقاط اتصال خطوط به کارت‌ها
+   ============================================================ */
+
+/* دایره توپر مرکزی */
+.connector-layer .pulse-dot {
+  fill: #fff;
+  stroke-width: 2;
+  margin-top: 30px;
+padding: 20px;
+z-index: 99;
+
+}
+
+/* دایره متحرک (رینگ) */
+.connector-layer .pulse-ring {
+  fill: none;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  margin-top: 30px;
+  padding: 20px;
+  /* اجرای انیمیشن به صورت بی‌نهایت */
+  animation: pulseRingAnim 2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+z-index: 99;
+
+}
+
+
+/* دایره متحرک (رینگ) */
+.connector-layer .heart-pulse {
+  fill: none;
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  margin-top: 30px;
+  padding: 20px;
+  /* اجرای انیمیشن به صورت بی‌نهایت */
+  animation: heartpulseRingAnim 2s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+z-index: 99;
+
+}
+
+.children-row{
+  padding-top: calc(var(--gap-y, 30px) + 45px) !important;
+  
+}
+.spouses-panel{
+  margin-top: 60px !important;
+  gap: 60px !important;
+}
+.family-role-label{
+  top: -8% !important;
+}
+
+
+/* رنگ صورتی برای پالس اتصال به همسران */
+.connector-layer .pulse-dot.pulse-marriage { stroke: #e91e63;z-index: 99; }
+.connector-layer .pulse-ring.pulse-marriage { stroke: #e91e63;z-index: 99; }
+
+/* رنگ مشکی/تیره برای پالس اتصال به فرزندان */
+.connector-layer .pulse-dot.pulse-children { stroke: var(--tree-line, #030303);z-index: 99; }
+.connector-layer .pulse-ring.pulse-children { stroke: var(--tree-line, #030303); z-index: 99; }
+
+
+.connector-layer .heart-bg{
+  fill: #fff;
+}
+/* 
+  اگر منوی بالای صفحه (topbar) یا نوار جستجو دارید که 
+  چسبیده به لبه است، این کد باعث می‌شود با قاب جدید زیبا هماهنگ شود 
+*/
+.topbar, .searchbar {
+  border-radius: 8px;
+}
+
+/* 
+  ⭐ افکت گوشه‌های تزئینی (اختیاری)
+  این کد ۴ گوشه‌ی صفحه را با یک الماس کوچک طلایی تزئین می‌کند 
+*/
+body::before {
+  content: "";
+  position: fixed;
+  inset: 14px;
+  pointer-events: none;
+  z-index: 10000;
+  
+  /* ایجاد ۴ نقطه تزئینی در گوشه‌ها با استفاده از background */
+  background-image: 
+    radial-gradient(circle at 0 0, #d4af37 4px, transparent 5px),
+    radial-gradient(circle at 100% 0, #d4af37 4px, transparent 5px),
+    radial-gradient(circle at 0 100%, #d4af37 4px, transparent 5px),
+    radial-gradient(circle at 100% 100%, #d4af37 4px, transparent 5px);
+  background-position: top left, top right, bottom left, bottom right;
+  background-repeat: no-repeat;
+  
+  /* کشیدن خطوط نازک بین گوشه‌ها */
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 2px;
+}
+
+
+
+/* ============================================================
+   ⭐ کارت‌های افراد با افکت گلسازی (Glassmorphism)
+   ============================================================ */
+
+.person-card {
+  /* پس‌زمینه نیمه‌شفاف با گرادیانت ظریف */
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.6) 0%, 
+    rgba(255, 255, 255, 0.2) 100%
+  ) !important;
+  
+  /* افکت بلور (شیشه‌ای کردن پس‌زمینه) */
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  
+  /* حذف رنگ پس‌زمینه توپر قبلی */
+  --cardBack: transparent !important;
+  
+  /* لبه‌های شیشه‌ای */
+  border: 6px solid rgba(255, 255, 255, 0.5) !important;
+  border-top: 6px solid rgba(255, 255, 255, 0.8) !important;
+  border-left: 6px solid rgba(255, 255, 255, 0.8) !important;
+  
+  /* سایه برای ایجاد عمق */
+  box-shadow: 
+    0 8px 32px 0 rgba(31, 38, 135, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  
+  /* رنگ متن */
+  color: #2c1e16 !important;
+  
+  /* انیمیشن نرم برای تغییرات */
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3) !important;
+}
+
+
+
+/* رنگ حاشیه برای آقایان (شیشه‌ای فیروزه‌ای) */
+.person-card.male {
+  border-color: rgba(57, 169, 189, 0.5) !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(57, 169, 189, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* رنگ حاشیه برای بانوان (شیشه‌ای صورتی) */
+.person-card.female {
+  border-color: rgba(228, 147, 154, 0.5) !important;
+  box-shadow: 
+    0 8px 32px 0 rgba(228, 147, 154, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+}
+
+/* افکت هنگام هاور کردن ماوس روی کارت */
+.person-card:hover {
+  transform: translateY(-5px) scale(1.02) !important;
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.8) 0%, 
+    rgba(255, 255, 255, 0.4) 100%
+  ) !important;
+  box-shadow: 
+    0 15px 35px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+
+/* کارت انتخاب شده (هایلایت) */
+.person-card.highlight {
+  background: rgba(255, 215, 0, 0.3) !important; /* طلایی شفاف */
+    border-color: var(--buttonColor) !important;
+      box-shadow:0 0 30px var(--buttonColor),inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+                
+}
+
+/* استایل آواتار درون کارت (برای تناسب با گلسازی) */
+.person-card .avatar {
+  border: 2px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  backdrop-filter: blur(40px);
+}
+
+/* استایل برچسب نقش (عضو/همسر) برای خوانایی روی پس‌زمینه شیشه‌ای */
+.person-card .family-role-label {
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  color: #5a3a13 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* استایل متن‌های داخل کارت */
+.person-card .person-name {
+  font-weight: 800 !important;
+  color: #1a1a1a !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8) !important;
+}
+
+.person-card .person-family-label {
+  color: #4a4a4a !important;
+  font-weight: 600 !important;
+}
+
+/* استایل دکمه‌های + و - برای هماهنگی با گلسازی */
+.person-row > .marriage-link {
+  background: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.person-row > .marriage-link:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ============================================================
+   ⭐ افکت زوم نرم روی عکس پروفایل در کارت‌ها
+   ============================================================ */
+
+/* آماده‌سازی آواتار برای انیمیشن */
+.person-card .avatar {
+  position: relative;
+  overflow: hidden; /* جلوگیری از بیرون زدن عکس در هنگام زوم */
+  border-radius: 50%; /* فرض بر گرد بودن آواتار */
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  cursor: zoom-in; /* نشانگر ماوس به شکل ذره‌بین */
+}
+
+/* عکس داخل آواتار */
+.person-card .avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3), filter 0.4s ease;
+}
+
+/* افکت هاور: زوم روی عکس و تغییرات آواتار */
+.person-card:hover .avatar {
+  transform: scale(1.05); /* کل کادر آواتار کمی بزرگ می‌شود */
+  box-shadow: 
+    0 0 0 2px var(--buttonColor), /* حلقه طلایی داخلی */
+    0 0 15px rgba(212, 175, 55, 0.6); /* درخشش طلایی */
+  border-color: var(--buttonColor);
+}
+
+/* افکت هاور: بزرگ‌تر شدن خود عکس داخل کادر */
+.person-card:hover .avatar img {
+  transform: scale(1.15); /* عکس ۱۵ درصد بزرگ‌تر می‌شود */
+  filter: brightness(1.1) contrast(1.05); /* عکس کمی روشن‌تر و شفاف‌تر می‌شود */
+}
+
+/* افکت هاور برای آیکون پیش‌فرض (اگر شخص عکس نداشت) */
+.person-card:hover .avatar svg {
+  transform: scale(1.1);
+  color: var(--buttonColor); /* آیکون به رنگ طلایی درمی‌آید */
+  transition: all 0.3s ease;
+}
+
+/* ==========================================
+   ❤️ نشانگر افراد زنده (قلب تپنده)
+   ========================================== */
+.person-card .alive {
+  position: absolute;
+  top: 10px;
+  right: -10px;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.246);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  z-index: 20;
+  border-width: 0;
+  backdrop-filter: blur(0);
+  transition: 0.5s ease-in-out;
+}
+
+.person-card:hover .alive{
+  backdrop-filter: blur(3px);
+}
+
+
+
+/* آیکون قلب با سایه */
+.person-card .alive::before {
+  content: "❤️";
+  font-size: 16px;
+  line-height: 1;
+  filter: drop-shadow(0 0 3px rgba(255, 0, 0, 0.5));
+  animation: heartBeat 1.2s ease-in-out infinite;
+
+  
+}
+
+
+/* افکت هاله قرمز پشت قلب (اختیاری و بسیار جذاب) */
+.person-card .alive::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 0, 0, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  animation: heartPulse 1.2s ease-out infinite;
+}
+
+.family-role-label{
+  border: 3px solid var(--buttonColor);
+  background: #05fd1a;
+  color: #1a7fc0;
+
+  border-width: 6px;
+  stroke-width: 6px;
+  stroke-color: #000;
+
+}
+
+
+.person-card:hover .family-role-label::after{
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  border: 3px solid var(--buttonColor);
+  height: 100%;
+
+  border-radius: 16px;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  animation: rolePulse 1.2s ease-out infinite;
+}
+
+
+
+/* ============================================================
+   ⭐ خطوط اتصال (بافت درخت، گرادیانت، و انیمیشن رشد)
+   ============================================================ */
+
+/* تنظیمات مشترک برای هر دو نوع خط */
+.connector-layer path.tree-texture {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-dashoffset 1.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+  /* سایه ملایم برای ایجاد حس عمق و بافت */
+  filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* --- خطوط فرزندان (تنه درخت: قهوه‌ای) --- */
+.connector-layer path.conn-children {
+  stroke: url(#treeGradient); /* استفاده از گرادیانت تعریف شده در HTML */
+  /* اگر گرادیانت نداشتید، این رنگ قهوه‌ای جایگزین می‌شود */
+  stroke: #5c3a21; 
+}
+
+/* --- خطوط ازدواج (شاخه‌های فرعی: طلایی/صورتی) --- */
+.connector-layer path.conn-marriage {
+  stroke: #d4af37; /* رنگ طلایی برای ازدواج */
+  stroke-width: 3;
+  stroke-dasharray: 8 6; /* نقطه‌چین ملایم */
+  animation: dashFlow 2s linear infinite; /* حرکت نقطه‌چین‌ها */
+}
+.title-name{
+  position: relative;
+  display:none;
+  border: 3px solid var(--buttonColor);
+
+  background: #070707f6;
+  height: 100%;
+    display: block;
+    border-radius: 20px;
+  width: 600px;
+  
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+}
+
+.topbutton{
+
+  display: inline-flex;
+  list-style: none;
+  height: 120px;
+  width: 20%;
+  padding-top: 40px;
+  font-family: "Poppins", sans-serif;
+  justify-content: space-between;
+  align-items: stretch;
+
+
+}
+.fx-hologram{
+  bottom: 16px;
+}
+
+
+
+
+
+
+.topbutton icon{
+  position: relative;
+  background: #fff;
+  border-radius: 50%;
+  margin: 10px;
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+
+.topbutton .tooltip {
+  position: absolute;
+
+  top: 0;
+  font-size: 14px;
+  background: #fff;
+  color: #fff;
+  padding: 5px 8px;
+  border-radius: 5px;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  border: 2px solid #000;
+
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.topbutton .tooltip::before {
+  position: absolute;
+  content: "";
+  height: 8px;
+  width: 8px;
+  background: #fff;
+ 
+  top:  -3px;
+  left: 50%;
+  transform: translate(-50%) rotate(45deg);
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.topbutton .icon:hover .tooltip {
+  top: 90px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.topbutton .icon:hover span,
+.topbutton .icon:hover .tooltip {
+  text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+}
+
+
+.topbutton .twitter:hover .tooltip,
+.topbutton .twitter:hover .tooltip::before {
+
+  background: var(--buttonColor);
+  color: var(--text);
+}
+
+
+
+
+/* From Uiverse.io by vinodjangid07 */ 
+
+
+.svgIcon {
+  width: 22px;
+  transition-duration: .3s;
+}
+
+.svgIcon path {
+  fill: white;
+}
+
+.button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: rgb(20, 20, 20);
+  border: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
+  cursor: pointer;
+  transition-duration: .3s;
+  overflow: hidden;
+  position: relative;
+  border: 0px solid #000;
+  color: var(--text);
+
+
+}
+.button .text{
+  position: absolute;
+  color: var(--text);
+  opacity: 0;
+  transition: 0.3s;
+  font-size: 2px;
+  margin-bottom: 1px;
+
+  
+}
+
+.button:hover .text{
+  color: var(--text);
+
+  opacity: 1;
+  font-size: 19px;
+  padding-bottom: 6px;
+  margin-bottom: 24px;
+  
+  
+}
+
+.button:hover {
+  color: var(--text);
+
+  width: 140px;
+  border-radius: 50px;
+  transition-duration: .3s;
+  background-color: var(--buttonColor);
+  align-items: center;
+  border: 3px solid #000;
+
+}
+
+.button:hover .svgIcon {
+  width: 50px;
+  transition-duration: .3s;
+  color: var(--text);
+
+  transform: translateY(60%);
+}
+
+.button::before {
+  position: absolute;
+  top: -20px;
+    color: var(--text);
+
+  transition-duration: .3s;
+  font-size: 2px;
+}
+.button:hover::before {
+  font-size: 13px;
+  opacity: 1;
+  transform: translateY(30px);
+  transition-duration: .3s;
+}
+
+
+.button .tool-btn1{
+  width: 100%;
+  height: 100%;
+  background: #2c2c2c;
+  content: "";
+
+
+}
+
+
+
+/* Colour tokens — override to re-skin the effect:
+   --ink    main text colour (defaults to currentColor)
+   --ink-2  primary accent   --ink-3  secondary accent */
+:root { --ink: currentColor; --ink-2: #FF4FD8; --ink-3: #4FF8FF; }
+
+/* 31 Holograph — translucent scanline projection with drifting chroma edges */
+.fx-hologram {
+  position: relative;
+  font: 600 28px/1.2 "JetBrains Mono", monospace;
+  letter-spacing: .12em;
+  color: color-mix(in srgb, var(--ink-3) 72%, var(--ink));
+  text-shadow:
+    0 0 6px color-mix(in srgb, var(--ink-3) 60%, transparent),
+    0 0 22px color-mix(in srgb, var(--ink-3) 45%, transparent);
+  isolation: isolate;
+  animation: fx-hologram-float 3.8s ease-in-out infinite;
+}
+.fx-hologram::before,
+.fx-hologram::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fx-hologram::before {
+  color: var(--ink-2);
+  clip-path: inset(0 0 52% 0);
+  opacity: .58;
+  animation: fx-hologram-split 2.8s steps(1) infinite;
+}
+.fx-hologram::after {
+  color: transparent;
+  background: repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--ink) 70%, transparent) 0 1px,
+      transparent 1px 4px
+    );
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: .48;
+  animation: fx-hologram-lines 1.2s linear infinite;
+}
+
+
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   دکمه «مشاهده گالری» — هماهنگ با تم
+   رنگ از --buttonColor خوانده می‌شود و با تغییر تم عوض می‌شود
+   ═══════════════════════════════════════════════════════════════════ */
+
+.gallery-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid var(--buttonColor, #f88d00);
+  border-radius: 12px;
+  background: var(--buttonColor, #f88d00);
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* آیکون گالری — هم‌رنگ متن، با mask تا با هر رنگ دکمه کار کند */
+.gallery-btn::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'/></svg>") center/contain no-repeat;
+          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z'/></svg>") center/contain no-repeat;
+}
+
+/* درخشش ملایم روی هاور */
+.gallery-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), transparent 55%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.gallery-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.gallery-btn:hover::after { opacity: 1; }
+
+.gallery-btn:active {
+  transform: translateY(0);
+  filter: brightness(0.94);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.gallery-btn:focus-visible {
+  outline: 2px solid var(--buttonColor, #f88d00);
+  outline-offset: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   لایه برگ‌های پاییزی
+   ═══════════════════════════════════════════════════════════════ */
+.autumn-leaves-layer {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none; /* این باعث می‌شود کلیک‌ها روی برگ‌ها به درخت برسد */
+  z-index: 999; /* بالاتر از پس‌زمینه و درخت، ولی زیر منوها و راهنما */
+  overflow: hidden;
+}
+
+.autumn-leaf {
+  position: absolute;
+  top: -10vh;
+  font-size: 20px; /* سایز پیش‌فرض */
+  will-change: transform, opacity;
+  animation: leafFall linear forwards;
+}
+
+/* ایموجی‌های مختلف برگ */
+.leaf-1 { color: #e67e22; } /* نارنجی */
+.leaf-2 { color: #d35400; } /* قهوه‌ای نارنجی */
+.leaf-3 { color: #c0392b; } /* قرمز */
+.leaf-4 { color: #f1c40f; } /* زرد */
+
+@keyframes leafFall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(50vh) translateX(-50px) rotate(180deg) rotateY(180deg);
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) translateX(50px) rotate(360deg) rotateY(360deg);
+    opacity: 0;
+  }
+}
+
+
+
+
+@keyframes fx-hologram-float {
+  0%, 100% { transform: translateY(2px) skewX(0deg); filter: brightness(1); }
+  50%      { transform: translateY(-4px) skewX(-3deg); filter: brightness(1.35); }
+}
+@keyframes fx-hologram-split {
+  0%, 14%, 40%, 72%, 100% { transform: translateX(0); opacity: .22; }
+  15% { transform: translateX(-5px); opacity: .8; }
+  17% { transform: translateX(4px);  opacity: .6; }
+  74% { transform: translateX(3px);  opacity: .7; }
+}
+@keyframes fx-hologram-lines {
+  to { background-position: 0 12px; }
+}
+
+
+
+
+
+
+
+/* انیمیشن تپش قلب */
+@keyframes heartBeat {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.3); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.3); }
+  60% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+
+
+/* انیمیشن حرکت برای خطوط ازدواج */
+@keyframes dashFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+/*
+/* (اختیاری) اگر می‌خواهید خطوط فرزندان هم جریان داشته باشند: */
+
+/*
+.connector-layer path.conn-children::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.2), transparent);
+  animation: lineLightUp 3s infinite;
+}
+
+
+/* ============================================================
+   ⭐ انیمیشن ظاهر شدن کارت‌ها پس از کشیده شدن خطوط
+   ============================================================ */
+
+/* کلاس پایه کارت‌ها هنگام ظاهر شدن */
+/*
+.person-card.card-anim {
+  opacity: 0;
+  transform: translateY(20px) scale(0.9);
+  animation: popInCard 1.4s cubic-bezier(0.2, 0.9, 0.3, 1.3) forwards;
+}
+*/
+/* کی‌فریم‌های ظاهر شدن */
+@keyframes popInCard {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    filter: brightness(2) blur(4px); /* افکت نوردهی اولیه */
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02); /* کمی بالاتر از جای اصلی */
+    filter: brightness(1.1) blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1); /* جایگاه نهایی */
+    filter: brightness(1) blur(0);
+  }
+}
+
+/* انیمیشن خطوط هنگام باز شدن (اختیاری، برای اطمینان از نرمی) */
+.connector-layer path.path-draw {
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+@keyframes lineLightUp {
+  0% { transform: translateY(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+
+
+@keyframes rolePulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+}
+
+@keyframes heartPulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+
+
+/* انیمیشن سقوط از بالا به پایین */
+@keyframes fallingLeaf {
+  0% {
+    top: -20px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8; /* محو شدن نرم در ابتدا */
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    top: 105vh; /* پایین‌تر از صفحه */
+    opacity: 0;
+  }
+}
+
+/* انیمیشن تاب خوردن و چرخش (باد) */
+@keyframes swirlingLeaf {
+  0% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(30px) rotate(90deg);
+  }
+  50% {
+    transform: translateX(-20px) rotate(180deg);
+  }
+  75% {
+    transform: translateX(40px) rotate(270deg);
+  }
+  100% {
+    transform: translateX(0) rotate(360deg);
+  }
+}
+
+
+
+
+
+/* کی‌فریم‌های حرکت شاخه‌ها */
+@keyframes swayLeft {
+  0% { transform: rotate(0deg) skewX(0deg); }
+  100% { transform: rotate(3deg) skewX(2deg); }
+}
+
+@keyframes swayRight {
+  0% { transform: rotate(0deg) skewX(0deg); }
+  100% { transform: rotate(-4deg) skewX(-2deg); }
+}
+
+@keyframes swayCenter {
+  0% { transform: rotate(-1deg); }
+  100% { transform: rotate(2deg); }
+}
+
+
+
+
+
+
+
+
+/* کی‌فریم‌های انیمیشن بزرگ شدن و محو شدن */
+@keyframes pulseRingAnim {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+
+
+@keyframes heartpulseRingAnim {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+
+@keyframes anim1{
+  to{opacity: 2;}
+  from{opacity: 0;}
+}
+
+
+/* تنظیمات پایه برای اسکرول افقی نرم */
+#ancestry-bar {
+  position: relative;
+  padding: 10px 5px;
+  background: var(--cardBack, #fff);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none; /* مخفی کردن اسکرول بار در فایرفاکس */
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+}
+
+#ancestry-bar::-webkit-scrollbar {
+  display: none; /* مخفی کردن اسکرول بار در کروم و سافاری */
+}
+
+/* استایل برای نشان (Badge) کنار سلسله مراتب */
+.anc-side {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--buttonColor, #f88d00);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-left: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.anc-side.both {
+  background: linear-gradient(135deg, var(--male, #39a9bd), var(--female, #e4939a));
+}
+
+/* استایل برای نام افراد در سلسله مراتب */
+.ancestry-node {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.04);
+  font-size: 13px;
+  color: var(--text, #333);
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.ancestry-node::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  animation: ancestryPulse 2.5s infinite;
+}
+.ancestry-node.current::after{
+  animation: ancestryPulseCurrent 2.5s infinite;
+}
+.ancestry-node:hover{
+  animation: none;
+}
+@keyframes ancestryPulse{
+  0%{box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.05);}
+  50%{box-shadow: 0 0 0 5px rgba(0, 0, 0, 0);}
+  100%{box-shadow: 0 0 0 0 rgba(100, 50, 0, 0);}
+
+
+}
+@keyframes ancestryPulseCurrent{
+  0%{box-shadow: 0 0 0 0 var(--buttonColor,#f88d00);opacity: 1;}
+  50%{box-shadow: 0 0 0 5px transparent; opacity: 0.8;}
+  100%{box-shadow: 0 0 0 0 transparent; opacity: 1;}
+}
+
+.ancestry-node.current {
+  background: var(--selectBack, #ffe0a3);
+  font-weight: 800;
+  color: #000;
+  border: 1px solid var(--selectBorder, #ffd000);
+}
+
+/* جداکننده (›) */
+.ancestry-sep {
+  color: #aaa;
+  font-size: 14px;
+  flex-shrink: 0;
+  margin: 0 2px;
+  user-select: none;
+}
+
+
+/* =========================================================
+   موبایل
+   ========================================================= */
+@media (max-width:700px){
+  :root{
+    --card-w:104px;--card-h:133px;--gap-x:18px;--gap-y:34px;
+  }
+  .ancestry-node:active{
+    background: var(--buttonColor,#f88d00) !important;
+    color: #fff !important;
+    transform: scale(0.95);
+    box-shadow: none;
+  }
+  .topbar{height:88px;padding:0 16px;gap:9px}
+  .tree-title{font-size:2px;color:transparent;display: none;}
+  .menu-btn{font-size:31px}
+  .searchbar{height:74px;padding:0 12px;gap:5px}
+  .small-control{display:none}
+  .gear{display:block;border:0;padding:0;font-size:24px}
+  .search-results{width:calc(100vw - 24px)}
+  .topbar{padding-top:env(safe-area-inset-top);height:calc(88px + env(safe-area-inset-top))}
+  .tree-tools{bottom:calc(18px + env(safe-area-inset-bottom))}
+  .tree-viewport{height:calc(100dvh - 162px);padding-bottom:env(safe-area-inset-bottom)}
+  .tree-canvas{padding:40px 55px 130px}
+  .tree-root{gap:35px}
+  .title{
+    font-size:30px;
+    color:var(--text);
+    display: block;
+    text-align: center;
+    background:var(--topTab);
+    color: var(--buttonColor);
+    
+  }
+  .person-drawer{
+    top:0;
+    right:0;
+    bottom:0;
+    left:0;
+    width:100%;
+    border-radius:0;
+    transform:translateX(105%);
+
+  }
+  .person-drawer.open{
+    transform:translateX(0);
+  }
+  .profile-avatar{
+    width:72px;
+    height:72px;
+  }
+  .topbutton{
+  width: 100%;
+
+  justify-content: space-between;
+
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .profile-avatar svg{ width:48px; height:48px; }
+  .profile-name{ font-size:19px; }
+  .profile-head{ padding:18px; gap:14px; }
+  .profile-section{ margin:12px 12px 0; padding:14px; }
+  .drawer-body{ padding-bottom:20px; }
+  .family-item{ padding:8px 10px; gap:12px; }
+  .mini-avatar, .avatar{ width:48px; height:48px; }
+  .facts{ gap:10px 14px; font-size:12.5px; }
+  .facts > div:not(.label){ font-size:12.5px; padding:6px 10px; }
+
+
+
+
+
+  /* =========================================
+   بهینه‌سازی سلسله مراتب (Ancestry Bar) در موبایل
+   ========================================= */
+
+
+/* حالت موبایل: محو شدن لبه‌ها برای نشان دادن قابلیت اسکرول */
+
+
+
+}
+@media (max-width: 768px) {
+  #ancestry-bar {
+    padding: 10px 5px 10px 5px; /* فضای بیشتر در سمت راست برای محو شدن */
+    /* استفاده از mask-image برای محو شدن نرم لبه چپ */
+    mask-image: linear-gradient(to left, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+  }
+  
+  .ancestry-node {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+}

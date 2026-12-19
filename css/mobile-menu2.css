@@ -1,0 +1,586 @@
+/* =========================================================
+   منوی موبایل شجره‌نامه — تم پارچه‌ای و سوزن‌دوزی بلوچی
+   این فایل جایگزین mobile-menu.css شود.
+   شناسه‌های اصلی برای حفظ اتصال به tree.js بدون تغییر مانده‌اند.
+   ========================================================= */
+
+:root {
+  --mobile-accent: var(--buttonColor, #b97820);
+  --mobile-bg: #f3e5c8;
+  --mobile-text: #382416;
+  --mobile-muted: #80664b;
+  --mobile-border: rgba(119, 69, 31, .35);
+  --mobile-surface: rgba(255, 249, 235, .74);
+
+  --baluchi-ink: #321b16;
+  --baluchi-red: #9e2926;
+  --baluchi-blue: #174e68;
+  --baluchi-green: #315d3b;
+  --baluchi-gold: #c18a32;
+  --baluchi-cream: #f4e7ca;
+}
+
+/* فقط موبایل */
+@media (max-width: 768px) {
+
+  .topbar,
+  .tree-tools,
+  .settings-panel,
+  .theme-bar {
+    display: none !important;
+  }
+
+  /* دکمه باز کردن منو */
+  #mobileMenuToggle {
+    position: fixed;
+    left: max(10px, env(safe-area-inset-left));
+    bottom: max(62px, env(safe-area-inset-bottom));
+    z-index: 99990;
+    width: 58px;
+    min-height: 72px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 2px solid var(--baluchi-gold);
+    border-radius: 28px;
+    outline: 1px solid rgba(255,255,255,.8);
+    outline-offset: -5px;
+    background:
+      repeating-linear-gradient(135deg, rgba(158,41,38,.10) 0 3px, transparent 3px 7px),
+      linear-gradient(145deg, #fff4dc, #e8c994);
+    color: var(--baluchi-ink);
+    box-shadow: 0 5px 18px rgba(45, 24, 10, .28), inset 0 1px 0 #fff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #mobileMenuToggle::before,
+  #mobileMenuToggle::after {
+    content: "◆";
+    color: var(--baluchi-red);
+    font-size: 8px;
+    line-height: 1;
+  }
+
+  .menu-toggle-mark {
+    font-size: 23px;
+    line-height: 1;
+  }
+
+  .menu-title {
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  #mobileMenuToggle:active {
+    transform: scale(.94);
+    background: #e7c58c;
+  }
+
+  /* پرده پشت پنل */
+  #mobileMenuOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 402;
+    background: rgba(26, 17, 12, .62);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+  }
+
+  #mobileMenuOverlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* پنل اصلی: کاغذ کهنه با قاب دوخت */
+  #mobileMenuPanel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(390px, 91vw);
+    height: 100%;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding:
+      max(18px, env(safe-area-inset-top))
+      15px
+      max(26px, env(safe-area-inset-bottom));
+    direction: rtl;
+    color: var(--mobile-text);
+    background:
+      radial-gradient(ellipse at 18% 12%, rgba(255,255,255,.72), transparent 35%),
+      repeating-linear-gradient(0deg, rgba(117,76,37,.025) 0 1px, transparent 1px 4px),
+      linear-gradient(135deg, #f8edda, #ead5ad 52%, #f7e9ce);
+    border-left: 5px double var(--baluchi-gold);
+    box-shadow: -18px 0 55px rgba(0,0,0,.32);
+    transform: translateX(105%);
+    transition: transform .42s cubic-bezier(.2,.8,.2,1);
+    scrollbar-width: thin;
+    scrollbar-color: var(--baluchi-gold) rgba(90,55,25,.08);
+  }
+
+  #mobileMenuPanel::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    inset: 7px;
+    border: 1px solid rgba(142, 91, 39, .62);
+    outline: 1px dashed rgba(158, 41, 38, .48);
+    outline-offset: 3px;
+    border-radius: 17px 17px 5px 5px;
+  }
+
+  #mobileMenuPanel::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 10px;
+    background:
+      repeating-linear-gradient(135deg,
+        var(--baluchi-red) 0 5px,
+        var(--baluchi-cream) 5px 10px,
+        var(--baluchi-blue) 10px 15px,
+        var(--baluchi-cream) 15px 20px,
+        var(--baluchi-green) 20px 25px,
+        var(--baluchi-cream) 25px 30px);
+  }
+
+  #mobileMenuOverlay.open #mobileMenuPanel {
+    transform: translateX(0);
+  }
+
+  #mobileMenuPanel > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* سربرگ */
+  .mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 8px 2px 17px;
+    padding: 12px 12px 15px;
+    border-bottom: 2px dashed rgba(143, 83, 39, .48);
+    background:
+      linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  }
+
+  .mobile-menu-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .mobile-menu-logo {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--baluchi-gold);
+    border-radius: 50%;
+    background:
+      repeating-conic-gradient(from 0deg, rgba(158,41,38,.12) 0 9deg, transparent 9deg 18deg),
+      #f7e7c5;
+    box-shadow: inset 0 0 0 3px #fff4df, 0 2px 7px rgba(72,40,17,.16);
+    font-size: 27px;
+  }
+
+  .mobile-menu-title {
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 950;
+    color: #382016;
+    text-shadow: 0 1px 0 #fff4df;
+  }
+
+  .mobile-menu-subtitle {
+    margin-top: 2px;
+    font-size: 11px;
+    color: #806246;
+    font-weight: 700;
+  }
+
+  #mobileMenuClose {
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    border: 2px solid var(--baluchi-gold);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff3dc, #e6c58e);
+    color: #5b281d;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(50,25,10,.16);
+  }
+
+  /* کارت‌های بخش منو */
+  .mobile-menu-section {
+    position: relative;
+    margin: 0 1px 12px;
+    padding: 14px 13px;
+    border: 1px solid rgba(151, 100, 48, .55);
+    border-radius: 18px 18px 12px 12px;
+    background:
+      radial-gradient(circle at 8% 12%, rgba(255,255,255,.7), transparent 32%),
+      linear-gradient(145deg, rgba(255,250,238,.92), rgba(237,218,183,.92));
+    box-shadow: 0 3px 9px rgba(73, 42, 18, .10), inset 0 1px 0 #fff;
+  }
+
+  .mobile-menu-section::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 7px;
+    width: 22px;
+    height: 22px;
+    opacity: .8;
+    pointer-events: none;
+    background:
+      linear-gradient(45deg, transparent 39%, var(--baluchi-red) 40% 52%, transparent 53%),
+      linear-gradient(-45deg, transparent 39%, var(--baluchi-blue) 40% 52%, transparent 53%);
+  }
+
+  .mobile-menu-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 13px;
+    color: #48291b;
+    font-size: 14px;
+    font-weight: 950;
+  }
+
+  .mobile-menu-section-title .menu-symbol {
+    width: 25px;
+    height: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(172, 119, 50, .55);
+    border-radius: 50%;
+    background: #f5e1b8;
+    color: var(--baluchi-red);
+    font-size: 16px;
+  }
+
+  /* کنترل بزرگ‌نمایی */
+  .mobile-zoom-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-zoom-btn {
+    width: 37px;
+    height: 37px;
+    flex: 0 0 37px;
+    border: 1.5px solid var(--baluchi-gold);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #fff8e9, #e7c78f);
+    color: #5c321c;
+    font-size: 23px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 #fff;
+  }
+
+  #mobileZoomSlider {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--baluchi-red);
+    cursor: pointer;
+  }
+
+  #mobileZoomValue {
+    min-width: 43px;
+    text-align: center;
+    color: #4a2b1c;
+    font-size: 12px;
+    font-weight: 950;
+  }
+
+  .mobile-zoom-reset {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+    border: 1px dashed rgba(142, 88, 39, .58);
+    border-radius: 11px;
+    background: rgba(255,248,232,.72);
+    color: #6b472b;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* جستجوی پیشرفته */
+  .mobile-adv-search-btn {
+    width: 100%;
+    min-height: 62px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 11px;
+    padding: 12px 14px;
+    border: 2px solid rgba(151, 81, 43, .62);
+    border-radius: 17px;
+    background:
+      repeating-linear-gradient(135deg, rgba(158,41,38,.045) 0 4px, transparent 4px 9px),
+      #f8edda;
+    color: #56351f;
+    font-size: 13px;
+    font-weight: 850;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.58);
+  }
+
+  .menu-action-icon {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e7d2a9;
+    color: var(--baluchi-blue);
+    font-size: 19px;
+  }
+
+  /* سوئیچ نمایش همسران */
+  .mobile-setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #4b2d1d;
+    font-size: 14px;
+    font-weight: 900;
+  }
+
+  .mobile-switch {
+    position: relative;
+    width: 53px;
+    height: 29px;
+    flex: 0 0 53px;
+  }
+
+  .mobile-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .mobile-switch span {
+    position: absolute;
+    inset: 0;
+    border: 1px solid #a87a3d;
+    border-radius: 30px;
+    background: #c6b89e;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,.15);
+  }
+
+  .mobile-switch span::before {
+    content: "";
+    position: absolute;
+    width: 21px;
+    height: 21px;
+    top: 3px;
+    right: 3px;
+    border: 1px solid #d5b77e;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #e8d2a5);
+    transition: .25s;
+    box-shadow: 0 1px 3px rgba(0,0,0,.22);
+  }
+
+  .mobile-switch input:checked + span {
+    background: linear-gradient(90deg, #b77b22, #e4b54e);
+  }
+
+  .mobile-switch input:checked + span::before {
+    transform: translateX(-24px);
+  }
+
+  /* انتخاب تم‌ها به شکل نشان‌های سوزن‌دوزی */
+  #mobileThemeSwatches {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    padding: 5px 2px 8px;
+  }
+
+  .mobile-theme-color {
+    position: relative;
+    width: 49px;
+    height: 49px;
+    flex: 0 0 49px;
+    padding: 0;
+    border: 3px solid #f8edda;
+    outline: 1.5px solid #b68b4d;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(55,30,12,.2), inset 0 0 0 2px rgba(255,255,255,.35);
+    transition: transform .2s ease, outline .2s ease;
+  }
+
+  .mobile-theme-color::before {
+    content: "◆";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: rgba(255,255,255,.88);
+    font-size: 15px;
+    text-shadow: 0 1px 3px rgba(0,0,0,.6);
+  }
+
+  .mobile-theme-color.active {
+    outline: 3px solid #a72d27;
+    outline-offset: 2px;
+    transform: scale(1.09);
+  }
+
+  .mobile-theme-custom {
+    width: 100%;
+    margin-top: 9px;
+    padding: 10px;
+    border: 1px dashed rgba(142, 88, 39, .58);
+    border-radius: 12px;
+    background: rgba(255,248,232,.78);
+    color: #654329;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+  }
+
+  /* امکانات سریع */
+  .mobile-action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mobile-action-btn {
+    min-width: 0;
+    min-height: 78px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid rgba(151, 100, 48, .45);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #fff8e9, #ecd8b2);
+    color: #4b2c1c;
+    font-size: 12px;
+    font-weight: 900;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 #fff, 0 2px 5px rgba(73,42,18,.08);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .mobile-action-btn:active {
+    transform: scale(.96);
+    box-shadow: inset 0 2px 5px rgba(73,42,18,.15);
+  }
+
+  .mobile-action-icon {
+    font-size: 23px;
+    line-height: 1;
+    filter: drop-shadow(0 1px 0 rgba(255,255,255,.7));
+  }
+
+  /* راهنما و بستن شاخه‌ها */
+  .mobile-menu-footer {
+    display: grid;
+    gap: 9px;
+    margin: 5px 1px 10px;
+    padding: 10px;
+    border: 2px solid var(--baluchi-gold);
+    border-radius: 13px;
+    background:
+      repeating-linear-gradient(135deg,
+        rgba(158,41,38,.09) 0 5px,
+        transparent 5px 10px,
+        rgba(23,78,104,.08) 10px 15px,
+        transparent 15px 20px),
+      rgba(246,231,201,.88);
+  }
+
+  .mobile-footer-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(151, 100, 48, .4);
+    border-radius: 11px;
+    background: rgba(255,249,237,.9);
+    color: #51321f;
+    font-size: 12px;
+    font-weight: 850;
+    text-align: right;
+    cursor: pointer;
+  }
+
+  .mobile-footer-btn .footer-arrow {
+    margin-right: auto;
+    color: #936b37;
+    font-size: 20px;
+  }
+
+  .mobile-footer-btn.collapse {
+    background: rgba(158, 41, 38, .09);
+    color: #8d2924;
+    border-color: rgba(158, 41, 38, .28);
+  }
+
+  #mobileMenuOverlay button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+/* دسکتاپ: منوی موبایل نمایش داده نشود */
+@media (min-width: 769px) {
+  #mobileMenuToggle,
+  #mobileMenuOverlay {
+    display: none !important;
+  }
+}
+
+/* کاهش حرکت برای افرادی که انیمیشن کمتر می‌خواهند */
+@media (prefers-reduced-motion: reduce) {
+  #mobileMenuPanel,
+  #mobileMenuOverlay,
+  .mobile-theme-color,
+  .mobile-action-btn {
+    transition: none !important;
+  }
+}
