@@ -294,12 +294,12 @@
 
   <script>
     (() => {
-      const scenes = [4].map(n => document.getElementById(`scene${n}`));
+      const scenes = [1,2,3,4].map(n => document.getElementById(`scene${n}`));
       const fill = document.getElementById('progressFill');
       const bar = document.querySelector('.progress-shell');
       const caption = document.getElementById('loadingCaption');
       const skip = document.getElementById('skipIntro');
-      const timings = [400000000, 4000, 6000, 60000000];
+      const timings = [4000, 4000, 6000, 60000000];
       let timers = [];
       let startedAt = 0;
       let progressFrame = null;
